@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/admin.css">
+
+    <title>Foodies Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="sidebar-logo">FOODIES</h2>
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div class="admin-details">
+                    <h3>Administrator</h3>
+                    <p>Admin Account</p>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#statistics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Statistics & Charts</span>
+                </a>
+
+                <a href="#monthly-totals">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Monthly Totals</span>
+                </a>
+
+                <a href="#referral-sources">
+                    <i class="fas fa-users"></i>
+                    <span>Referral Sources</span>
+                </a>
+
+                <a href="#registered-users">
+                    <i class="fas fa-user-group"></i>
+                    <span>Registered Users</span>
+                </a>
+                <a href="#activity-log">
+                    <i class="fas fa-history"></i>
+                    <span>Activity Log</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="container">
+
+            <button id="logoutBtn">Logout</button>
+
+            <h1>Foodies Admin Dashboard</h1>
+
+            <!-- WELCOME SECTION GOES HERE -->
+
+            <div class="welcome-section">
+
+                <div class="welcome-text">
+                    <h2>Welcome, Administrator!</h2>
+                    <p>Here's an overview of your Foodies platform.</p>
+                </div>
+
+                <div class="welcome-date">
+                    <i class="fas fa-calendar"></i>
+                    <span id="currentDate">Loading date...</span>
+                </div>
+
+                <!-- NOTIFICATION AREA -->
+                <div class="notification-area">
+
+                    <button type="button" id="notificationBtn" class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">0</span>
+                    </button>
+
+                    <div class="notification-panel" id="notificationPanel">
+                        <h3>Notifications</h3>
+
+                        <div class="notification-list" id="notificationList">
+                            <div class="notification-empty">
+                                <i class="fas fa-bell-slash"></i>
+                                <p>Loading notifications...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-stats" id="dashboard">
+
+                <div class="stats">
+                    <h2>Total Registered Users</h2>
+                    <p id="totalUsers">Loading...</p>
+                </div>
+
+                <div class="stats">
+                    <h2>Today's Registrations</h2>
+                    <p id="todayUsers">Loading...</p>
+                </div>
+
+                <div class="stats">
+                    <h2>This Week</h2>
+                    <p id="weekUsers">Loading...</p>
+                </div>
+
+                <div class="stats">
+                    <h2>This Month</h2>
+                    <p id="monthUsers">Loading...</p>
+                </div>
+
+                <div class="stats">
+                    <h2>Registration Growth</h2>
+                    <p id="growthPercentage">Loading...</p>
+                    <small>Compared with the same period last month</small>
+                </div>
+
+            </div>
+            <!-- YOUR EXISTING CHARTS AND TABLES CONTINUE HERE -->
+
+            <div class="table-container" id="statistics">
+                <h2>Monthly Registration Trends (Last 12 Months)</h2>
+
+                <div class="chart-container">
+                    <canvas id="monthlyRegistrationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-container" id="monthly-totals">
+                <h2>Monthly Registration Totals</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Registered Users</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="monthlyTotalsTable">
+                        <tr>
+                            <td colspan="2">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-container" id="referral-sources">
+                <h2>Registrations by Referral Source</h2>
+
+                <div id="referralStats">Loading...</div>
+
+                <div class="chart-container">
+                    <canvas id="referralChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-container" id="registered-users">
+
+                <h2>Registered Users</h2>
+
+                <div class="search-controls">
+
+                    <input type="text" id="searchUsers" placeholder="Search by name or email...">
+
+                    <select id="referralFilter">
+                        <option value="">All Referral Sources</option>
+                        <option value="social-media">Social Media</option>
+                        <option value="friend">Friend</option>
+                        <option value="search-engine">Search Engine</option>
+                        <option value="news-article">News Article</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <button type="button" id="exportBtn">
+                        Export CSV
+                    </button>
+
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Referral Source</th>
+                            <th>Signup Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="signupTable"></tbody>
+                </table>
+
+                <!-- Pagination Controls -->
+                <div class="pagination">
+                    <button type="button" id="prevBtn" disabled>
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">Page 1 of 1</span>
+
+                    <button type="button" id="nextBtn" disabled>
+                        Next
+                    </button>
+                </div>
+
+                <p id="message"></p>
+
+            </div>
+
+    </div>
+
+    <!-- Activity Log -->
+    <div class="table-container" id="activity-log">
+        <h2>Activity Log</h2>
+        <p>Recent administrator and user activities.</p>
+
+        <div class="activity-log-list" id="activityLogList">
+            <p>Loading activities...</p>
+        </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        const searchUsers = document.getElementById("searchUsers");
+        const referralFilter = document.getElementById("referralFilter");
+        let currentPage = 1;
+        let totalPages = 1;
+
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const pageInfo = document.getElementById("pageInfo");
+
+        const usersPerPage = 10;
+
+        async function loadSignups() {
+            const table = document.getElementById("signupTable");
+            const message = document.getElementById("message");
+
+            const search = searchUsers.value.trim();
+
+            table.replaceChildren();
+            message.textContent = "";
+
+            try {
+                const response = await fetch(
+                    `/api/signups?search=${encodeURIComponent(search)}&referralSource=${encodeURIComponent(referralFilter.value)}&page=${currentPage}&limit=${usersPerPage}`
+                );
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Could not load signup information.");
+                }
+
+                const data = await response.json();
+
+                totalPages = Math.max(data.totalPages, 1);
+
+                pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+
+                prevBtn.disabled = currentPage <= 1;
+                nextBtn.disabled = currentPage >= totalPages;
+
+                if (data.signups.length === 0) {
+                    message.textContent = "No registered users found.";
+                    return;
+                }
+
+
+                data.signups.forEach((signup) => {
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        signup.fullName,
+                        signup.email,
+                        signup.referralSource,
+                        new Date(signup.createdAt).toLocaleDateString()
+                    ];
+
+                    values.forEach((value) => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value || "N/A";
+                        row.appendChild(cell);
+                    });
+
+                    // Delete User Button
+                    const actionCell = document.createElement("td");
+
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.textContent = "Delete";
+                    deleteBtn.className = "delete-user-btn";
+
+                    deleteBtn.addEventListener("click", async () => {
+                        const confirmDelete = confirm(
+                            `Are you sure you want to delete ${signup.fullName}?`
+                        );
+
+                        if (!confirmDelete) return;
+
+                        try {
+                            deleteBtn.disabled = true;
+                            deleteBtn.textContent = "Deleting...";
+
+                            const response = await fetch(
+                                `/api/signups/${encodeURIComponent(signup._id)}`,
+                                {
+                                    method: "DELETE"
+                                }
+                            );
+
+                            const result = await response.json();
+
+                            if (!response.ok) {
+                                throw new Error(result.error || "Could not delete user.");
+                            }
+
+                            alert("User deleted successfully!");
+
+                            await loadSignups();
+                            await loadDashboardStats();
+
+                        } catch (error) {
+                            alert(error.message);
+                            deleteBtn.disabled = false;
+                            deleteBtn.textContent = "Delete";
+                        }
+                    });
+
+                    actionCell.appendChild(deleteBtn);
+                    row.appendChild(actionCell);
+
+                    table.appendChild(row);
+                });
+
+            } catch (error) {
+                message.textContent = error.message;
+                console.error("Signup loading error:", error);
+            }
+        }
+
+        // Load Foodies Dashboard Statistics
+
+        let registrationChart;
+
+        let monthlyRegistrationChart = null;
+        let referralChart = null;
+
+        async function loadDashboardStats() {
+            try {
+                const response = await fetch("/api/dashboard/stats");
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Could not load dashboard statistics.");
+                }
+
+                const data = await response.json();
+
+                // Update dashboard statistics
+                document.getElementById("totalUsers").textContent =
+                    data.totalUsers ?? 0;
+
+                document.getElementById("todayUsers").textContent =
+                    data.todayUsers ?? 0;
+
+                document.getElementById("weekUsers").textContent =
+                    data.weekUsers ?? 0;
+
+                document.getElementById("monthUsers").textContent =
+                    data.monthUsers ?? 0;
+
+                // Update registration growth percentage
+                const growthElement = document.getElementById("growthPercentage");
+
+                if (data.growthPercentage === null ||
+                    data.growthPercentage === undefined) {
+
+                    growthElement.textContent = "Not enough data";
+
+                } else {
+                    const growth = data.growthPercentage;
+
+                    growthElement.textContent =
+                        `${growth > 0 ? "+" : ""}${growth}%`;
+
+                    growthElement.style.color =
+                        growth > 0 ? "green" : growth < 0 ? "red" : "inherit";
+                }
+
+                // Update referral statistics
+                const referralContainer =
+                    document.getElementById("referralStats");
+
+                referralContainer.replaceChildren();
+
+                if (!data.referralStats || data.referralStats.length === 0) {
+                    referralContainer.textContent =
+                        "No referral data available.";
+                } else {
+                    data.referralStats.forEach(item => {
+                        const paragraph = document.createElement("p");
+
+                        paragraph.textContent =
+                            `${item._id}: ${item.users} registered user(s)`;
+
+                        referralContainer.appendChild(paragraph);
+                    });
+                }
+
+                // Update registration chart
+                const chartCanvas =
+                    document.getElementById("registrationChart");
+
+                if (chartCanvas && typeof Chart !== "undefined") {
+
+                    const labels = (data.chartData || []).map(item =>
+                        item.date
+                    );
+
+                    const registrations = (data.chartData || []).map(item =>
+                        item.users
+                    );
+
+                    if (registrationChart) {
+                        registrationChart.destroy();
+                    }
+
+                    registrationChart = new Chart(chartCanvas, {
+                        type: "line",
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: "Registered Users",
+                                data: registrations,
+                                borderWidth: 2,
+                                tension: 0.3,
+                                fill: false
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        precision: 0
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Update monthly registration chart
+                const monthlyChartCanvas =
+                    document.getElementById("monthlyRegistrationChart");
+
+                if (monthlyChartCanvas && typeof Chart !== "undefined") {
+
+                    const monthlyLabels =
+                        (data.monthlyChartData || []).map(item =>
+                            item.month
+                        );
+
+                    const monthlyRegistrations =
+                        (data.monthlyChartData || []).map(item =>
+                            item.users
+                        );
+
+                    if (monthlyRegistrationChart) {
+                        monthlyRegistrationChart.destroy();
+                    }
+
+                    monthlyRegistrationChart = new Chart(
+                        monthlyChartCanvas,
+                        {
+                            type: "bar",
+                            data: {
+                                labels: monthlyLabels,
+                                datasets: [{
+                                    label: "Monthly Registered Users",
+                                    data: monthlyRegistrations,
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: {
+                                            precision: 0
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    );
+                }
+
+                // Update monthly registration totals table
+                const monthlyTotalsTable =
+                    document.getElementById("monthlyTotalsTable");
+
+                if (monthlyTotalsTable) {
+                    monthlyTotalsTable.replaceChildren();
+
+                    const monthlyData = data.monthlyChartData || [];
+
+                    if (monthlyData.length === 0) {
+                        const row = document.createElement("tr");
+                        const cell = document.createElement("td");
+
+                        cell.colSpan = 2;
+                        cell.textContent = "No monthly registration data available.";
+
+                        row.appendChild(cell);
+                        monthlyTotalsTable.appendChild(row);
+
+                    } else {
+                        monthlyData.forEach(item => {
+                            const row = document.createElement("tr");
+
+                            const monthCell = document.createElement("td");
+                            monthCell.textContent = item.month;
+
+                            const usersCell = document.createElement("td");
+                            usersCell.textContent = item.users;
+
+                            row.appendChild(monthCell);
+                            row.appendChild(usersCell);
+
+                            monthlyTotalsTable.appendChild(row);
+                        });
+                    }
+                }
+                // Update referral-source breakdown chart
+                const referralCanvas = document.getElementById("referralChart");
+
+                if (referralCanvas && typeof Chart !== "undefined") {
+
+                    const referralLabels = (data.referralStats || []).map(item =>
+                        item._id || "Unknown"
+                    );
+
+                    const referralRegistrations = (data.referralStats || []).map(item =>
+                        item.users
+                    );
+
+                    if (referralChart) {
+                        referralChart.destroy();
+                    }
+
+                    referralChart = new Chart(referralCanvas, {
+                        type: "doughnut",
+                        data: {
+                            labels: referralLabels,
+                            datasets: [{
+                                label: "Registered Users",
+                                data: referralRegistrations,
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: "bottom"
+                                }
+                            }
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error("Dashboard statistics error:", error);
+
+                document.getElementById("referralStats").textContent =
+                    "Unable to load dashboard statistics.";
+            }
+        }
+
+
+        loadDashboardStats();
+
+        // Load all users when dashboard opens
+
+        loadSignups();
+
+        // Previous page
+        prevBtn.addEventListener("click", () => {
+            if (currentPage > 1) {
+                currentPage--;
+                loadSignups();
+            }
+        });
+
+        // Next page
+        nextBtn.addEventListener("click", () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                loadSignups();
+            }
+        });
+
+        // Search users as you type
+        let searchTimeout;
+
+        searchUsers.addEventListener("input", () => {
+            clearTimeout(searchTimeout);
+
+            searchTimeout = setTimeout(() => {
+                currentPage = 1;
+                loadSignups();
+            }, 300);
+        });
+
+        // Filter users by referral source
+        referralFilter.addEventListener("change", () => {
+            currentPage = 1;
+            loadSignups();
+        });
+
+        // Admin logout
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        if (logoutBtn) {
+            logoutBtn.addEventListener("click", async () => {
+                try {
+                    const response = await fetch("/api/admin/logout", {
+                        method: "POST"
+                    });
+
+                    if (response.ok) {
+                        window.location.href = "/admin";
+                    } else {
+                        alert("Could not log out. Please try again.");
+                    }
+
+                } catch (error) {
+                    alert("Unable to connect to the server.");
+                }
+            });
+        }
+        // Export registered users to CSV
+        const exportBtn = document.getElementById("exportBtn");
+
+        if (exportBtn) {
+            exportBtn.addEventListener("click", () => {
+                window.location.href = "/api/signups/export";
+            });
+        }
+
+        // Highlight the active sidebar link
+
+        const sidebarLinks = document.querySelectorAll(".sidebar-nav a");
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener("click", function () {
+
+                sidebarLinks.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+            });
+        });
+
+        // Set Dashboard as the default active link
+
+        document.querySelector('.sidebar-nav a[href="#dashboard"]')
+            .classList.add("active");
+        // Display the current date
+
+        const currentDateElement = document.getElementById("currentDate");
+
+        if (currentDateElement) {
+            currentDateElement.textContent = new Date().toLocaleDateString("en-NG", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+        }
+
+        // Toggle notification panel
+
+        // Safely display user-provided text
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        // Notification system
+
+        const notificationBtn = document.getElementById("notificationBtn");
+        const notificationPanel = document.getElementById("notificationPanel");
+        const notificationCount = document.getElementById("notificationCount");
+        const notificationList = document.getElementById("notificationList");
+
+        const notificationStorageKey = "foodiesLastNotificationViewed";
+
+        let lastNotificationViewed = localStorage.getItem(notificationStorageKey);
+
+        if (!lastNotificationViewed) {
+            lastNotificationViewed = new Date().toISOString();
+            localStorage.setItem(notificationStorageKey, lastNotificationViewed);
+        }
+
+        // Notification sound settings
+
+        let notificationAudio = null;
+        let previousUnreadCount = null;
+
+        // Enable browser audio after the first user interaction
+
+        document.addEventListener("click", () => {
+            if (!notificationAudio) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+
+                if (AudioContext) {
+                    notificationAudio = new AudioContext();
+                }
+            }
+
+            if (notificationAudio && notificationAudio.state === "suspended") {
+                notificationAudio.resume();
+            }
+        }, { once: true });
+
+        // Play a short notification sound
+
+        function playNotificationSound() {
+            if (!notificationAudio || notificationAudio.state !== "running") {
+                return;
+            }
+
+            const oscillator = notificationAudio.createOscillator();
+            const volume = notificationAudio.createGain();
+
+            oscillator.connect(volume);
+            volume.connect(notificationAudio.destination);
+
+            oscillator.frequency.value = 800;
+            volume.gain.value = 0.15;
+
+            oscillator.start();
+
+            volume.gain.exponentialRampToValueAtTime(
+                0.001,
+                notificationAudio.currentTime + 0.3
+            );
+
+            oscillator.stop(notificationAudio.currentTime + 0.3);
+        }
+
+        // Load notifications
+        async function loadNotifications() {
+            try {
+                const response = await fetch(
+                    `/api/admin/notifications?since=${encodeURIComponent(lastNotificationViewed)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load notifications");
+                }
+
+                const data = await response.json();
+
+                // Play sound when a new registration is detected
+
+                if (previousUnreadCount !== null &&
+                    data.unreadCount > previousUnreadCount) {
+
+                    playNotificationSound();
+                }
+
+                previousUnreadCount = data.unreadCount;
+
+                notificationCount.textContent = data.unreadCount;
+
+                if (data.notifications.length === 0) {
+                    notificationList.innerHTML = `
+                <div class="notification-empty">
+                    <i class="fas fa-bell-slash"></i>
+                    <p>No notifications yet</p>
+                </div>
+            `;
+                    return;
+                }
+
+                notificationList.innerHTML = data.notifications.map(notification => `
+            <div class="notification-item">
+                <i class="fas fa-user-plus"></i>
+                <div>
+                    <strong>${escapeHTML(notification.fullName)}</strong>
+                    <p>New user registration</p>
+                    <small>${new Date(notification.createdAt).toLocaleString("en-NG")}</small>
+                </div>
+            </div>
+        `).join("");
+
+            } catch (error) {
+                console.error("Notification error:", error);
+            }
+        }
+
+        // Open notification panel and mark notifications as read
+        if (notificationBtn && notificationPanel) {
+            notificationBtn.addEventListener("click", () => {
+                notificationPanel.classList.toggle("show");
+
+                if (notificationPanel.classList.contains("show")) {
+                    lastNotificationViewed = new Date().toISOString();
+
+                    localStorage.setItem(
+                        notificationStorageKey,
+                        lastNotificationViewed
+                    );
+
+                    loadNotifications();
+                }
+            });
+        }
+
+        // Load notifications when dashboard opens
+
+        loadNotifications();
+
+        // Automatically refresh every 30 seconds
+
+        setInterval(loadNotifications, 30000);
+
+        // Activity Log system
+
+        const activityLogList = document.getElementById("activityLogList");
+
+        async function loadActivityLog() {
+            try {
+                const response = await fetch("/api/admin/activity");
+
+                if (!response.ok) {
+                    throw new Error("Could not load activity log");
+                }
+
+                const data = await response.json();
+
+                if (data.activities.length === 0) {
+                    activityLogList.innerHTML = "<p>No activities recorded yet.</p>";
+                    return;
+                }
+
+                activityLogList.innerHTML = data.activities.map(activity => `
+            <div class="activity-item">
+               <strong>${escapeHTML(activity.description)}</strong>
+                <p>${escapeHTML(activity.userEmail || activity.userName || "Administrator")}</p>
+                <small>${new Date(activity.createdAt).toLocaleString("en-NG")}</small>
+            </div>
+        `).join("");
+
+            } catch (error) {
+                console.error("Activity Log error:", error);
+                activityLogList.innerHTML = "<p>Unable to load activities.</p>";
+            }
+        }
+
+        // Load activities when dashboard opens
+        loadActivityLog();
+
+        // Refresh activity log every 30 seconds
+        setInterval(loadActivityLog, 30000);
+
+    </script>
+
+</body>
+
+</html>
