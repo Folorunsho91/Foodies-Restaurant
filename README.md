@@ -71,3 +71,17 @@ Single-brand restaurant ordering and management application.
 ## Licence
 
 This project is protected by a proprietary licence. See the `LICENSE` file for details.
+## Screenshots
+
+### Homepage
+![Foodies Homepage](screenshots/homepage.png)
+
+### Meals and Menu
+![Foodies Meals and Menu](screenshots/meals.png)
+
+### Admin Dashboarddone
+
+![Foodies Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Customer Dashboard
+![Foodies Customer Dashboard](screenshots/customer-dashboard.png)
