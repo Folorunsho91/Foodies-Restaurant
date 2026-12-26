@@ -1,0 +1,587 @@
+
+/* =====================================
+   FOODIES CUSTOMER DASHBOARD
+===================================== */
+
+:root {
+    --foodies-green: #087f5b;
+    --foodies-dark: #171717;
+    --foodies-light: #f5f7f5;
+    --foodies-white: #ffffff;
+    --foodies-text: #333333;
+    --foodies-muted: #707070;
+    --foodies-border: #e5e7e5;
+}
+
+/* General dashboard layout */
+
+.section-dashboard,
+.section-notifications,
+.dashboard-section,
+.section-profile {
+    padding: 5rem 0;
+}
+
+.section-dashboard .container,
+.section-notifications .container,
+.dashboard-section .container,
+.section-profile .container {
+    max-width: 110rem;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* Header */
+
+.header {
+    background: var(--foodies-white);
+    padding: 1.5rem 5%;
+    border-bottom: 1px solid var(--foodies-border);
+}
+
+.logo {
+    max-width: 15rem;
+}
+
+/* Welcome section */
+
+.section-dashboard {
+    background: var(--foodies-dark);
+    color: var(--foodies-white);
+}
+
+.section-dashboard h1 {
+    font-size: 3.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.section-dashboard h1 span {
+    color: #32c48d;
+}
+
+.section-dashboard p {
+    color: #dddddd;
+    margin-bottom: 2.5rem;
+}
+
+#logout-btn {
+    min-width: 16rem;
+    background: var(--foodies-green);
+    color: white;
+}
+
+/* General buttons */
+
+.section-notifications .btn,
+.section-profile .btn,
+#logout-btn {
+    border: none;
+    border-radius: 0.8rem;
+    padding: 1.4rem 2.2rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.section-notifications .btn,
+.section-profile .btn {
+    background: var(--foodies-green);
+    color: white;
+}
+
+.section-notifications .btn:hover,
+.section-profile .btn:hover,
+#logout-btn:hover {
+    background: #056548;
+}
+
+/* Notifications */
+
+.section-notifications {
+    background: var(--foodies-light);
+}
+
+.section-notifications h2,
+.dashboard-section h2,
+.section-profile h2 {
+    font-size: 2.8rem;
+    color: var(--foodies-dark);
+    margin-bottom: 1rem;
+}
+
+.section-notifications > .container > p,
+.dashboard-section > .container > p,
+.section-profile > .container > p {
+    color: var(--foodies-muted);
+    margin-bottom: 2.5rem;
+}
+
+#unread-notification-count {
+    display: inline-block;
+    margin-left: 0.8rem;
+    padding: 0.5rem 1rem;
+    background: #e74c3c;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 2rem;
+    vertical-align: middle;
+}
+
+.notification-card {
+    background: white;
+    padding: 2.5rem;
+    margin-top: 1.5rem;
+    border: 1px solid var(--foodies-border);
+    border-left: 4px solid var(--foodies-green);
+    border-radius: 1rem;
+    box-shadow: 0 0.4rem 1.5rem rgba(0, 0, 0, 0.04);
+}
+
+.notification-card h3 {
+    color: var(--foodies-dark);
+    margin-bottom: 1rem;
+}
+
+.notification-card p {
+    color: var(--foodies-text);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.notification-card small {
+    color: var(--foodies-muted);
+}
+
+.notification-card.unread {
+    background: #f0faf5;
+}
+
+.notification-card.read {
+    border-left-color: #cccccc;
+}
+
+.notification-status {
+    font-weight: 600;
+}
+
+/* My Orders */
+
+.dashboard-section {
+    background: white;
+}
+
+#customer-orders {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+.order-card {
+    background: white;
+    border: 1px solid var(--foodies-border);
+    border-top: 4px solid var(--foodies-green);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    box-shadow: 0 0.4rem 1.5rem rgba(0, 0, 0, 0.05);
+}
+
+.order-card h3 {
+    color: var(--foodies-green);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.order-card h4 {
+    color: var(--foodies-dark);
+    margin: 1.8rem 0 1rem;
+}
+
+.order-card p {
+    color: var(--foodies-muted);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+/* Profile */
+
+.section-profile {
+    background: var(--foodies-light);
+}
+
+.profile-card {
+    background: white;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--foodies-border);
+    border-radius: 1rem;
+    box-shadow: 0 0.4rem 1.5rem rgba(0, 0, 0, 0.04);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+}
+
+.profile-card h3 {
+    color: var(--foodies-dark);
+    margin-bottom: 0.8rem;
+}
+
+.profile-card p {
+    color: var(--foodies-muted);
+    line-height: 1.6;
+}
+
+.section-profile .btn {
+    width: 100%;
+    min-height: 5.5rem;
+}
+
+/* Profile and password forms */
+
+#edit-profile-form,
+#change-password-form {
+    background: white;
+    padding: 3rem;
+    margin: 2rem 0 3rem;
+    border: 1px solid var(--foodies-border);
+    border-radius: 1rem;
+    box-shadow: 0 0.4rem 1.5rem rgba(0, 0, 0, 0.04);
+}
+
+#edit-profile-form > div,
+#change-password-form > div {
+    margin-bottom: 2rem;
+}
+
+#edit-profile-form label,
+#change-password-form label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+#edit-profile-form input,
+#change-password-form input {
+    width: 100%;
+    max-width: 60rem;
+    min-height: 5rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid #cccccc;
+    border-radius: 0.7rem;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+#edit-profile-form input:focus,
+#change-password-form input:focus {
+    outline: 2px solid var(--foodies-green);
+    border-color: var(--foodies-green);
+}
+
+#edit-profile-form .btn,
+#change-password-form .btn {
+    width: auto;
+    min-width: 18rem;
+    margin: 1rem 1rem 0 0;
+}
+
+/* Disabled buttons */
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 700px) {
+    .section-dashboard,
+    .section-notifications,
+    .dashboard-section,
+    .section-profile {
+        padding: 3.5rem 0;
+    }
+
+    .section-dashboard h1 {
+        font-size: 2.8rem;
+    }
+
+    .profile-card {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+    }
+
+    #edit-profile-form,
+    #change-password-form {
+        padding: 2rem;
+    }
+
+    #edit-profile-form .btn,
+    #change-password-form .btn {
+        width: 100%;
+        margin: 0.8rem 0;
+    }
+
+    .notification-card {
+        padding: 2rem;
+    }
+
+    #customer-orders {
+        grid-template-columns: 1fr;
+    }
+}
+/* DASHBOARD NAVIGATION */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.dashboard-nav a {
+    color: #171717;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.dashboard-nav a:hover {
+    color: #087f5b;
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .dashboard-nav a {
+        font-size: 1.3rem;
+    }
+}
+/* CUSTOMER PROFILE AVATAR */
+.dashboard-welcome-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+.customer-avatar {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 50%;
+    background: #087f5b;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    border: 3px solid #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-welcome-profile h1 {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .dashboard-welcome-profile {
+        align-items: center;
+        gap: 12px;
+    }
+
+    .customer-avatar {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        font-size: 1.8rem;
+    }
+}
+/* CUSTOMER PROFILE PICTURE */
+.customer-avatar {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.customer-avatar-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.welcome-profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#profile-picture-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#profile-picture-input {
+    max-width: 100%;
+}
+
+#profile-picture-message {
+    font-size: 1.3rem;
+    margin: 0;
+}
+/* DELETE CUSTOMER ACCOUNT */
+.delete-account-section {
+    margin-top: 5rem;
+    padding: 3rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.delete-account-section h3 {
+    margin-bottom: 1.5rem;
+    color: #c0392b;
+}
+
+.delete-account-section > p {
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+}
+
+#delete-account-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+#delete-account-form label {
+    font-weight: 600;
+}
+
+#delete-account-password {
+    width: 100%;
+    max-width: 40rem;
+    padding: 1.2rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.delete-account-btn {
+    margin-top: 1rem;
+    background: #c0392b;
+    color: #fff;
+    padding: 1.2rem 2.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-account-btn:hover {
+    background: #962d22;
+}
+
+#delete-account-message {
+    margin-top: 1rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .delete-account-section {
+        padding: 2rem;
+        margin-top: 3rem;
+    }
+
+    .delete-account-btn {
+        width: 100%;
+    }
+}
+/* CUSTOMER ORDER TRACKING */
+.order-status {
+    font-weight: 700;
+    margin: 1.5rem 0;
+}
+
+.order-tracking {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin: 2.5rem 0;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.tracking-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    text-align: center;
+    gap: 1rem;
+    position: relative;
+}
+
+.tracking-circle {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ddd;
+    color: #555;
+    font-weight: 700;
+}
+
+.tracking-step.completed .tracking-circle {
+    background: #087f5b;
+    color: white;
+}
+
+.tracking-label {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.tracking-cancelled {
+    color: #c0392b;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .order-tracking {
+        gap: 0.5rem;
+        padding: 1.5rem 0.5rem;
+    }
+
+    .tracking-label {
+        font-size: 1.1rem;
+    }
+
+    .tracking-circle {
+        width: 2.8rem;
+        height: 2.8rem;
+    }
+}

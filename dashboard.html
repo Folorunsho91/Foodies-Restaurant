@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your personal Foodies dashboard." />
+    <title>My Dashboard | Foodies</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/general.css" />
+    <link rel="stylesheet" href="./css/queries.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+</head>
+
+<body>
+
+    <header class="header dashboard-header">
+        <a href="/">
+            <img src="./Assets/Foodies Logo.svg" alt="Foodies Logo" class="logo" />
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="/">Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#my-orders">My Orders</a>
+            <a href="#notifications">Notifications</a>
+            <a href="#my-profile">My Profile</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="section-dashboard" id="overview">
+            <div class="container">
+
+                <div class="dashboard-welcome-profile">
+                    <div class="customer-avatar" id="customer-avatar">C</div>
+
+                    <div class="welcome-profile-details">
+                        <h1>
+                            Welcome back,
+                            <span id="customer-name">Customer</span>!
+                        </h1>
+
+                        <form id="profile-picture-form">
+                            <input type="file" id="profile-picture-input" name="profilePicture"
+                                accept="image/jpeg,image/png,image/webp" required />
+
+                            <button type="submit" class="btn">
+                                Upload Profile Picture
+                            </button>
+                        </form>
+
+                        <p id="profile-picture-message"></p>
+                    </div>
+                </div>
+
+                <p>Welcome to your personal Foodies dashboard.</p>
+
+                <button type="button" id="logout-btn" class="btn">
+                    Logout
+                </button>
+
+            </div>
+        </section>
+
+        <!-- CUSTOMER NOTIFICATIONS SECTION -->
+        <section class="section-notifications" id="notifications">
+            <div class="container">
+                <h2>
+                    My Notifications
+                    <span id="unread-notification-count"></span>
+                </h2>
+
+                <button type="button" id="mark-all-read-btn" class="btn">
+                    Mark All as Read
+                </button>
+
+                <p>Stay updated with your Foodies account.</p>
+
+                <div id="customer-notifications">
+                    <p>Loading notifications...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY ORDERS SECTION -->
+        <section class="dashboard-section" id="my-orders">
+            <div class="container">
+                <h2>My Orders</h2>
+                <p>View your food orders and track their progress.</p>
+
+                <div id="customer-orders">
+                    <p>Loading your orders...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY PROFILE SECTION -->
+        <section class="section-profile" id="my-profile">
+            <div class="container">
+                <h2>My Profile</h2>
+                <p>View and manage your account information.</p>
+
+                <div class="profile-card">
+                    <div>
+                        <h3>Full Name</h3>
+                        <p id="profile-name">Loading...</p>
+                    </div>
+
+                    <div>
+                        <h3>Email Address</h3>
+                        <p id="profile-email">Loading...</p>
+                    </div>
+
+                    <button type="button" id="edit-profile-btn" class="btn">
+                        Edit My Profile
+                    </button>
+                </div>
+                <form id="edit-profile-form" style="display: none;">
+                    <div>
+                        <label for="edit-name">Full Name</label>
+                        <input type="text" id="edit-name" name="fullName" required maxlength="100" />
+                    </div>
+
+                    <div>
+                        <label for="edit-email">Email Address</label>
+                        <input type="email" id="edit-email" name="email" required maxlength="254" />
+                    </div>
+
+                    <button type="submit" class="btn">Save Changes</button>
+
+                    <button type="button" id="cancel-edit-btn" class="btn">
+                        Cancel
+                    </button>
+                </form>
+
+                <!-- CHANGE PASSWORD SECTION -->
+                <div class="profile-card">
+                    <div>
+                        <h3>Change Password</h3>
+                        <p>Update your account password for better security.</p>
+                    </div>
+
+                    <button type="button" id="change-password-btn" class="btn">
+                        Change Password
+                    </button>
+                </div>
+
+                <form id="change-password-form" style="display: none;">
+                    <div>
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" name="currentPassword" required
+                            autocomplete="current-password" />
+                    </div>
+
+                    <div>
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" name="newPassword" required minlength="8"
+                            maxlength="72" autocomplete="new-password" />
+                    </div>
+
+                    <div>
+                        <label for="confirm-password">Confirm New Password</label>
+                        <input type="password" id="confirm-password" name="confirmPassword" required minlength="8"
+                            maxlength="72" autocomplete="new-password" />
+                    </div>
+
+                    <button type="submit" class="btn">Save New Password</button>
+                    <button type="button" id="cancel-password-btn" class="btn">
+                        Cancel
+                    </button>
+                </form>
+            </div>
+            <!-- DELETE CUSTOMER ACCOUNT -->
+            <div class="delete-account-section">
+                <h3>Delete My Account</h3>
+
+                <p>
+                    Permanently delete your Foodies customer account.
+                    Your account cannot be recovered after deletion.
+                </p>
+
+                <form id="delete-account-form">
+                    <label for="delete-account-password">
+                        Enter your current password
+                    </label>
+
+                    <input type="password" id="delete-account-password" name="password"
+                        placeholder="Enter your current password" required />
+
+                    <button type="submit" class="btn delete-account-btn">
+                        Delete My Account
+                    </button>
+
+                    <p id="delete-account-message"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        async function loadCustomerDetails() {
+            try {
+                const response = await fetch("/api/user/me");
+
+                if (!response.ok) {
+                    window.location.href = "/user-login";
+                    return;
+                }
+
+                const result = await response.json();
+
+                document.getElementById("customer-name").textContent =
+                    result.user.fullName;
+                // Display customer's initials in the avatar
+                const customerInitials = result.user.fullName
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map(name => name.charAt(0).toUpperCase())
+                    .join("");
+
+                const avatar = document.getElementById("customer-avatar");
+
+                if (result.user.profilePicture) {
+                    const image = document.createElement("img");
+                    image.src = result.user.profilePicture;
+                    image.alt = "Customer profile picture";
+                    image.className = "customer-avatar-image";
+
+                    avatar.textContent = "";
+                    avatar.appendChild(image);
+                } else {
+                    avatar.textContent = customerInitials;
+                }
+
+                document.getElementById("profile-name").textContent =
+                    result.user.fullName;
+
+                document.getElementById("profile-email").textContent =
+                    result.user.email;
+
+            } catch (error) {
+                console.error("Error loading customer details:", error);
+            }
+        }
+
+        loadCustomerDetails();
+
+        // UPLOAD CUSTOMER PROFILE PICTURE
+        document.getElementById("profile-picture-form")
+            .addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                const input = document.getElementById("profile-picture-input");
+                const message = document.getElementById("profile-picture-message");
+                const file = input.files[0];
+
+                if (!file) {
+                    message.textContent = "Please select a picture.";
+                    return;
+                }
+
+                const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+                if (!allowedTypes.includes(file.type)) {
+                    message.textContent = "Only JPG, PNG and WebP images are allowed.";
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) {
+                    message.textContent = "Your picture must not exceed 2 MB.";
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append("profilePicture", file);
+
+                try {
+                    message.textContent = "Uploading picture...";
+
+                    const response = await fetch("/api/user/profile-picture", {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        message.textContent =
+                            result.message || "Unable to upload picture.";
+                        return;
+                    }
+
+                    const avatar = document.getElementById("customer-avatar");
+                    const image = document.createElement("img");
+
+                    image.src = result.profilePicture;
+                    image.alt = "Customer profile picture";
+                    image.className = "customer-avatar-image";
+
+                    avatar.textContent = "";
+                    avatar.appendChild(image);
+
+                    message.textContent = result.message;
+                    input.value = "";
+
+                } catch (error) {
+                    console.error("Profile picture upload error:", error);
+                    message.textContent = "Unable to connect to the server.";
+                }
+            });
+
+
+        // EDIT CUSTOMER PROFILE
+        const editProfileBtn = document.getElementById("edit-profile-btn");
+        const cancelEditBtn = document.getElementById("cancel-edit-btn");
+        const editProfileForm = document.getElementById("edit-profile-form");
+
+        editProfileBtn.addEventListener("click", function () {
+            document.getElementById("edit-name").value =
+                document.getElementById("profile-name").textContent;
+
+            document.getElementById("edit-email").value =
+                document.getElementById("profile-email").textContent;
+
+            editProfileForm.style.display = "block";
+        });
+
+        cancelEditBtn.addEventListener("click", function () {
+            editProfileForm.style.display = "none";
+        });
+
+        editProfileForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById("edit-name").value.trim();
+            const email = document.getElementById("edit-email").value.trim();
+
+            try {
+                const response = await fetch("/api/user/profile", {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        fullName,
+                        email
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    alert(result.message || "Unable to update your profile.");
+                    return;
+                }
+
+                // Update profile details on the dashboard
+                document.getElementById("profile-name").textContent =
+                    result.user.fullName;
+
+                document.getElementById("profile-email").textContent =
+                    result.user.email;
+
+                document.getElementById("customer-name").textContent =
+                    result.user.fullName;
+
+                editProfileForm.style.display = "none";
+
+                alert(result.message);
+
+            } catch (error) {
+                console.error("Profile update error:", error);
+                alert("Unable to connect to the server.");
+            }
+        });
+
+        // CHANGE PASSWORD BUTTON
+        const changePasswordBtn = document.getElementById("change-password-btn");
+        const changePasswordForm = document.getElementById("change-password-form");
+        const cancelPasswordBtn = document.getElementById("cancel-password-btn");
+
+        changePasswordBtn.addEventListener("click", function () {
+            changePasswordForm.style.display = "block";
+        });
+
+        cancelPasswordBtn.addEventListener("click", function () {
+            changePasswordForm.style.display = "none";
+            changePasswordForm.reset();
+        });
+
+        // SAVE NEW CUSTOMER PASSWORD
+        changePasswordForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const currentPassword = document.getElementById("current-password").value;
+            const newPassword = document.getElementById("new-password").value;
+            const confirmPassword = document.getElementById("confirm-password").value;
+
+            if (newPassword !== confirmPassword) {
+                alert("Your new passwords do not match.");
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/user/change-password", {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        currentPassword,
+                        newPassword,
+                        confirmPassword,
+                    }),
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    alert(result.message || "Unable to change password.");
+                    return;
+                }
+
+                alert("Password changed successfully!");
+
+                changePasswordForm.reset();
+                changePasswordForm.style.display = "none";
+
+            } catch (error) {
+                console.error("Password change error:", error);
+                alert("Unable to change your password. Please try again.");
+            }
+        });
+
+        // CUSTOMER LOGOUT
+        document.getElementById("logout-btn").addEventListener("click", async function () {
+            try {
+                const response = await fetch("/api/user/logout", {
+                    method: "POST",
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert(result.message);
+                    window.location.href = "/user-login";
+                } else {
+                    alert(result.message);
+                }
+
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Unable to log out. Please try again.");
+            }
+        });
+    </script>
+
+    <script>
+        // LOAD CUSTOMER NOTIFICATIONS
+
+        async function loadCustomerNotifications() {
+            const notificationContainer = document.getElementById("customer-notifications");
+
+            try {
+                const response = await fetch("/api/user/notifications");
+                const data = await response.json();
+
+                if (!response.ok) {
+                    notificationContainer.textContent =
+                        data.message || "Unable to load notifications.";
+                    return;
+                }
+
+                notificationContainer.innerHTML = "";
+                const unreadCount = data.notifications.filter(
+                    notification => !notification.isRead
+                ).length;
+
+                const unreadCountElement = document.getElementById(
+                    "unread-notification-count"
+                );
+
+                unreadCountElement.textContent =
+                    unreadCount > 0 ? `${unreadCount} Unread` : "";
+
+                if (data.notifications.length === 0) {
+                    notificationContainer.textContent = "You have no notifications yet.";
+                    return;
+                }
+
+                data.notifications.forEach(notification => {
+                    const card = document.createElement("div");
+                    card.className = "notification-card";
+
+                    if (notification.isRead) {
+                        card.classList.add("read");
+                    } else {
+                        card.classList.add("unread");
+                    }
+
+                    const title = document.createElement("h3");
+                    title.textContent = notification.title;
+
+                    const message = document.createElement("p");
+                    message.textContent = notification.message;
+
+                    const date = document.createElement("small");
+                    date.textContent = new Date(notification.createdAt).toLocaleString();
+
+                    const status = document.createElement("p");
+                    status.className = "notification-status";
+                    status.textContent = notification.isRead ? "Read" : "Unread";
+
+                    card.appendChild(title);
+                    card.appendChild(message);
+                    card.appendChild(date);
+                    card.appendChild(status);
+
+                    // Delete notification button
+                    const deleteButton = document.createElement("button");
+                    deleteButton.type = "button";
+                    deleteButton.className = "btn delete-notification-btn";
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.addEventListener("click", async () => {
+                        const confirmDelete = confirm(
+                            "Are you sure you want to delete this notification?"
+                        );
+
+                        if (!confirmDelete) return;
+
+                        try {
+                            deleteButton.disabled = true;
+
+                            const deleteResponse = await fetch(
+                                `/api/user/notifications/${encodeURIComponent(notification._id)}`,
+                                { method: "DELETE" }
+                            );
+
+                            const deleteData = await deleteResponse.json();
+
+                            if (!deleteResponse.ok) {
+                                alert(deleteData.message || "Unable to delete notification.");
+                                deleteButton.disabled = false;
+                                return;
+                            }
+
+                            await loadCustomerNotifications();
+
+                        } catch (error) {
+                            console.error("Delete notification error:", error);
+                            alert("Unable to connect. Please try again.");
+                            deleteButton.disabled = false;
+                        }
+                    });
+
+                    card.appendChild(deleteButton);
+
+                    if (!notification.isRead) {
+                        const readButton = document.createElement("button");
+                        readButton.type = "button";
+                        readButton.className = "btn mark-read-btn";
+                        readButton.textContent = "Mark as Read";
+
+                        readButton.addEventListener("click", async () => {
+                            try {
+                                readButton.disabled = true;
+
+                                const readResponse = await fetch(
+                                    `/api/user/notifications/${encodeURIComponent(notification._id)}/read`,
+                                    { method: "PATCH" }
+                                );
+
+                                const readData = await readResponse.json();
+
+                                if (!readResponse.ok) {
+                                    alert(readData.message || "Unable to mark notification as read.");
+                                    readButton.disabled = false;
+                                    return;
+                                }
+
+                                await loadCustomerNotifications();
+
+                            } catch (error) {
+                                console.error("Mark as read error:", error);
+                                alert("Unable to connect. Please try again.");
+                                readButton.disabled = false;
+                            }
+                        });
+
+                        card.appendChild(readButton);
+                    }
+
+                    notificationContainer.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Notification loading error:", error);
+
+                notificationContainer.textContent =
+                    "Unable to connect. Please try again.";
+            }
+        }
+        // Mark all notifications as read
+        document.getElementById("mark-all-read-btn").addEventListener("click", async () => {
+            const button = document.getElementById("mark-all-read-btn");
+
+            try {
+                button.disabled = true;
+
+                const response = await fetch("/api/user/notifications/read-all", {
+                    method: "PATCH"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.message || "Unable to mark all notifications as read.");
+                    return;
+                }
+
+                await loadCustomerNotifications();
+
+            } catch (error) {
+                console.error("Mark all as read error:", error);
+                alert("Unable to connect. Please try again.");
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        loadCustomerNotifications();
+
+        // Automatically check for new notifications every 30 seconds
+        setInterval(() => {
+            loadCustomerNotifications();
+        }, 30000);
+
+        // LOAD CUSTOMER ORDERS
+        async function loadCustomerOrders() {
+            const ordersContainer = document.getElementById("customer-orders");
+
+            try {
+                const response = await fetch("/api/user/orders", {
+                    method: "GET",
+                    cache: "no-store"
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    ordersContainer.textContent =
+                        data.message || "Unable to load your orders.";
+                    return;
+                }
+
+                ordersContainer.innerHTML = "";
+
+                if (data.orders.length === 0) {
+                    ordersContainer.textContent =
+                        "You haven't placed any orders yet.";
+                    return;
+                }
+
+                data.orders.forEach(order => {
+                    const card = document.createElement("div");
+                    card.className = "order-card";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = `Order #${order._id.slice(-6)}`;
+
+                    const date = document.createElement("p");
+                    date.textContent =
+                        `Order Date: ${new Date(order.createdAt).toLocaleString()}`;
+
+                    // ORDER TRACKING STATUS
+                    const status = document.createElement("p");
+                    status.className = "order-status";
+                    status.textContent = `Current Status: ${order.status}`;
+
+                    card.appendChild(status);
+
+                    // ORDER TRACKING TIMELINE
+                    const trackingSteps = [
+                        "Pending",
+                        "Confirmed",
+                        "Preparing",
+                        "Delivered"
+                    ];
+
+                    const trackingContainer = document.createElement("div");
+                    trackingContainer.className = "order-tracking";
+
+                    if (order.status === "Cancelled") {
+                        const cancelled = document.createElement("p");
+                        cancelled.className = "tracking-cancelled";
+                        cancelled.textContent = "This order has been cancelled.";
+                        trackingContainer.appendChild(cancelled);
+                    } else {
+                        const currentStep = trackingSteps.indexOf(order.status);
+
+                        trackingSteps.forEach((step, index) => {
+                            const stepElement = document.createElement("div");
+                            stepElement.className = "tracking-step";
+
+                            if (index <= currentStep) {
+                                stepElement.classList.add("completed");
+                            }
+
+                            const circle = document.createElement("span");
+                            circle.className = "tracking-circle";
+                            circle.textContent = index <= currentStep ? "✓" : (index + 1);
+
+                            const label = document.createElement("span");
+                            label.className = "tracking-label";
+                            label.textContent = step;
+
+                            stepElement.appendChild(circle);
+                            stepElement.appendChild(label);
+
+                            trackingContainer.appendChild(stepElement);
+                        });
+                    }
+
+                    card.appendChild(trackingContainer);
+
+                    const total = document.createElement("p");
+                    total.textContent = `Total: ${Number(order.totalAmount).toLocaleString("en-NG", {
+                        style: "currency",
+                        currency: "NGN"
+                    })}`;
+
+                    card.appendChild(heading);
+                    card.appendChild(date);
+                    card.appendChild(status);
+                    card.appendChild(total);
+
+                    const itemsHeading = document.createElement("h4");
+                    itemsHeading.textContent = "Ordered Items";
+                    card.appendChild(itemsHeading);
+
+                    order.items.forEach(item => {
+                        const itemDetails = document.createElement("p");
+                        itemDetails.textContent =
+                            `${item.foodName} × ${item.quantity}`;
+
+                        card.appendChild(itemDetails);
+                    });
+
+                    ordersContainer.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Customer orders error:", error);
+                ordersContainer.textContent =
+                    "Unable to connect. Please try again.";
+            }
+        }
+
+        // Load customer orders when dashboard opens
+        loadCustomerOrders();
+        // AUTOMATICALLY REFRESH CUSTOMER ORDERS EVERY 30 SECONDS
+        setInterval(() => {
+            loadCustomerOrders();
+        }, 30000);
+
+        // DELETE CUSTOMER ACCOUNT
+        const deleteAccountForm = document.getElementById("delete-account-form");
+
+        deleteAccountForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const password = document.getElementById("delete-account-password").value;
+
+            const confirmed = confirm(
+                "Are you sure you want to permanently delete your Foodies account? This action cannot be undone."
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            const finalConfirmation = confirm(
+                "Please confirm one last time: delete your account permanently?"
+            );
+
+            if (!finalConfirmation) {
+                return;
+            }
+
+            const message = document.getElementById("delete-account-message");
+
+            try {
+                const response = await fetch("/api/user/account", {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ password })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    message.textContent = result.message || "Unable to delete your account.";
+                    return;
+                }
+
+                alert(result.message);
+
+                window.location.replace("/user-login");
+
+            } catch (error) {
+                console.error("Account deletion error:", error);
+                message.textContent = "Unable to connect to the server.";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

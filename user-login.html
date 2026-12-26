@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Log in to your Foodies account.">
+
+    <title>Login | Foodies</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/general.css">
+    <link rel="stylesheet" href="./css/queries.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="/">
+            <img src="./Assets/Foodies Logo.svg" alt="Foodies Logo" class="logo">
+        </a>
+
+        <nav class="main-nav">
+            <ul class="main-nav-list">
+                <li><a class="main-nav-link" href="/">Home</a></li>
+                <li><a class="main-nav-link" href="/recipes">Recipes</a></li>
+                <li><a class="main-nav-link" href="/signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="section-login">
+            <div class="container">
+
+                <div class="login-container">
+
+                    <span class="subheading">Welcome Back</span>
+
+                    <h1 class="heading-secondary">
+                        Login to Foodies
+                    </h1>
+
+                    <p>
+                        Enter your account details to continue
+                        enjoying healthy meals.
+                    </p>
+
+                    <form class="login-form" id="login-form">
+
+                        <div>
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="me@example.com" required />
+                        </div>
+
+                        <div>
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                required />
+                        </div>
+
+                        <p class="forgot-password-link">
+                            <a href="/forgot-password">Forgot Password?</a>
+                        </p>
+
+                        <button type="submit" class="btn">
+                            Login
+                        </button>
+
+                        <p>
+                            Don't have an account?
+                            <a href="/signup">Create an account</a>
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Foodies.
+                All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+
+    <script>
+        const loginForm = document.getElementById("login-form");
+
+        loginForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            try {
+                const response = await fetch("/api/user/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    alert(result.message || result.error || "Login failed. Please try again.");
+                    return;
+                }
+
+                alert("Login successful! Welcome back.");
+                window.location.href = "/dashboard";
+
+            } catch (error) {
+                alert("Unable to connect. Please try again.");
+                console.error(error);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

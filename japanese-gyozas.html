@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Learn how to prepare delicious Japanese Gyozas with Foodies.">
+
+    <title>Japanese Gyozas | Foodies</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/general.css">
+    <link rel="stylesheet" href="./css/queries.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="/">
+            <img src="./Assets/Foodies Logo.svg" alt="Foodies Logo" class="logo">
+        </a>
+
+        <nav class="main-nav">
+            <ul class="main-nav-list">
+                <li><a class="main-nav-link" href="/">Home</a></li>
+                <li><a class="main-nav-link" href="/recipes">Recipes</a></li>
+                <li><a class="main-nav-link" href="/#pricing">Pricing</a></li>
+                <li><a class="main-nav-link" href="/#cta">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="recipe-details">
+            <div class="container">
+
+                <span class="subheading">Foodies Special Recipe</span>
+
+                <h1 class="heading-secondary">Japanese Gyozas</h1>
+
+                <p class="recipe-description">
+                    Enjoy delicious Japanese dumplings prepared with fresh
+                    ingredients and rich flavours. Perfect for a healthy meal.
+                </p>
+
+                <img src="./Assets/meals/meal-1.jpg" alt="Japanese Gyozas" class="recipe-detail-img" />
+
+                <div class="recipe-ingredients">
+
+                    <h2>Ingredients</h2>
+
+                    <ul>
+                        <li>2 cups of finely chopped cabbage</li>
+                        <li>200g ground chicken</li>
+                        <li>2 cloves of garlic</li>
+                        <li>1 tablespoon fresh ginger</li>
+                        <li>2 tablespoons soy sauce</li>
+                        <li>1 pack of dumpling wrappers</li>
+                        <li>1 tablespoon vegetable oil</li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </section>
+
+        <div class="recipe-instructions">
+
+            <h2>Cooking Instructions</h2>
+
+            <ol>
+                <li>Wash and finely chop the cabbage.</li>
+                <li>Mix the cabbage, ground chicken, garlic, ginger and soy sauce in a bowl.</li>
+                <li>Place a small amount of the mixture in each dumpling wrapper.</li>
+                <li>Fold and seal the edges of each wrapper.</li>
+                <li>Heat vegetable oil in a frying pan.</li>
+                <li>Fry the dumplings until their bottoms are golden brown.</li>
+                <li>Add a little water, cover the pan and steam until fully cooked.</li>
+                <li>Serve warm and enjoy your Japanese Gyozas!</li>
+            </ol>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Foodies. All rights reserved.</p>
+            <a href="/recipes">Back to Recipes</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>

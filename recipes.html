@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore delicious and healthy recipes with Foodies.">
+    <title>Recipes | Foodies</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/general.css">
+    <link rel="stylesheet" href="./css/queries.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="/">
+            <img src="./Assets/Foodies Logo.svg" alt="Foodies Logo" class="logo">
+        </a>
+
+        <nav class="main-nav">
+            <ul class="main-nav-list">
+                <li><a class="main-nav-link" href="/">Home</a></li>
+                <li><a class="main-nav-link" href="#recipes">Recipes</a></li>
+                <li><a class="main-nav-link" href="/#pricing">Pricing</a></li>
+                <li><a class="main-nav-link" href="/#cta">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="recipes" class="section-meals">
+            <div class="container">
+                <span class="subheading">Our Recipes</span>
+                <h1 class="heading-secondary">
+                    Discover delicious and healthy meals
+                </h1>
+
+                <p class="recipes-intro">
+                    Explore a variety of meals prepared to make healthy eating
+                    simple and enjoyable.
+                </p>
+
+                <div class="grid grid-2-cols">
+
+                    <div class="meal">
+                        <img src="./Assets/meals/meal-1.jpg" alt="Japanese dumplings" class="meal-img">
+
+                        <div class="meal-content">
+                            <span class="tag tag-vegetarian">Vegetarian</span>
+
+                            <h3 class="meal-title">Japanese Gyozas</h3>
+                            <p>A delicious meal with fresh ingredients and rich flavour.</p>
+
+                            <p class="meal-info">⏱ Cooking time: 25 minutes</p>
+                            <p class="meal-info">🔥 Calories: 320 kcal</p>
+
+                            <a href="/japanese-gyozas" class="btn">
+                                View Recipe
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="meal">
+                        <img src="./Assets/meals/meal-2.jpg" alt="Healthy meal" class="meal-img">
+
+                        <div class="meal-content">
+                            <span class="tag tag-healthy">Healthy</span>
+
+                            <h3 class="meal-title">Healthy Meal</h3>
+                            <p>A freshly prepared meal made with quality ingredients.</p>
+
+                            <p class="meal-info">⏱ Cooking time: 20 minutes</p>
+                            <p class="meal-info">🔥 Calories: 280 kcal</p>
+
+                            <a href="/healthy-meal" class="btn">
+                                View Recipe
+                            </a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Foodies. All rights reserved.</p>
+            <a href="/">Back to Home</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>

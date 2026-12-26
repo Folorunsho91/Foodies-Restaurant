@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore recipes and discover delicious meal ideas with Foodies.">
+
+    <title>Recipe Directory | Foodies</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/general.css">
+    <link rel="stylesheet" href="./css/queries.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="/">
+            <img src="./Assets/Foodies Logo.svg" alt="Foodies Logo" class="logo">
+        </a>
+
+        <nav class="main-nav">
+            <ul class="main-nav-list">
+                <li><a class="main-nav-link" href="/">Home</a></li>
+                <li><a class="main-nav-link" href="/#how">How it works</a></li>
+                <li><a class="main-nav-link" href="/#meals">Meals</a></li>
+                <li><a class="main-nav-link" href="/#pricing">Pricing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section-meals">
+            <div class="container">
+
+                <span class="subheading">Resources</span>
+
+                <h1 class="heading-secondary">
+                    Recipe Directory
+                </h1>
+
+                <p>
+                    Welcome to the Foodies Recipe Directory. Discover meal
+                    ideas, explore different food options and find inspiration
+                    for your next meal.
+                </p>
+
+                <h2 class="heading-tertiary">Explore Our Meals</h2>
+
+                <p>
+                    Browse the meals featured on our platform and discover
+                    options that suit your food preferences.
+                </p>
+
+                <a href="/recipes" class="btn btn--full">
+                    Explore Recipes
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Foodies. All rights reserved.</p>
+            <a href="/">Back to Home</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>

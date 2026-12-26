@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        window.location.replace("/dashboard");
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your Foodies Restaurant orders and track deliveries.">
+    <title>My Account | Foodies Restaurant</title>
+
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/account.css">
+</head>
+
+<body>
+
+    <main class="account-container">
+
+        <div class="account-heading">
+            <h1>My Foodies Account</h1>
+            <p>Welcome! View your orders and track their progress.</p>
+
+            <button id="customer-logout-btn" onclick="logoutCustomer()">
+                Logout
+            </button>
+        </div>
+
+        <section>
+            <h2>My Orders</h2>
+
+            <button onclick="loadCustomerOrders()">Refresh Orders</button>
+
+            <div id="orders-container">
+                <p>Loading your orders...</p>
+            </div>
+        </section>
+    </main>
+    <script>
+
+        function createOrderTracker(status) {
+            const steps = [
+                "Pending",
+                "Confirmed",
+                "Preparing",
+                "Delivered"
+            ];
+
+            if (status === "Cancelled") {
+                return `
+            <p class="cancelled-status">
+                This order has been cancelled.
+            </p>
+        `;
+            }
+
+            const currentStep = steps.indexOf(status);
+
+            if (currentStep === -1) {
+                return `<p class="cancelled-status">Order status: ${status}</p>`;
+            }
+
+            return `
+        <div class="order-tracker">
+            ${steps.map((step, index) => `
+                <div class="tracker-step ${index < currentStep ? "completed" :
+                    index === currentStep ? "active" : ""
+                }">
+                    <div class="tracker-circle"></div>
+                    <p>${step}</p>
+                </div>
+
+                ${index < steps.length - 1 ? `
+                    <div class="tracker-line ${index < currentStep ? "completed" : ""
+                    }"></div>
+                ` : ""}
+            `).join("")}
+        </div>
+    `;
+        }
+
+        async function loadCustomerOrders() {
+            const container = document.getElementById("orders-container");
+
+            try {
+                const response = await fetch("/api/orders/my", {
+                    method: "GET",
+                    credentials: "same-origin"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    container.innerHTML = "<p>Please log in to view your orders.</p>";
+                    return;
+                }
+
+                if (!data.orders || data.orders.length === 0) {
+                    container.innerHTML = "<p>You have not placed any orders yet.</p>";
+                    return;
+                }
+
+                container.innerHTML = data.orders.map(order => `
+            <div class="order-card">
+                <h3>Order #${order._id}</h3>
+
+                <p>
+                    Status:
+                    <span class="order-status">${order.status}</span>
+                </p>
+
+                ${createOrderTracker(order.status)}
+
+                <p>
+                    Total: ₦${Number(order.totalAmount).toLocaleString()}
+                </p>
+
+                <p>
+                    Date: ${new Date(order.createdAt).toLocaleString()}
+                </p>
+            </div>
+        `).join("");
+
+            } catch (error) {
+                console.error("Error loading orders:", error);
+
+                container.innerHTML =
+                    "<p>Unable to load your orders. Please try again.</p>";
+            }
+        }
+
+        loadCustomerOrders();
+
+        // Automatically refresh orders every 30 seconds
+        setInterval(loadCustomerOrders, 30000);
+
+        async function logoutCustomer() {
+            try {
+                const response = await fetch("/api/user/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.message || "Unable to log out. Please try again.");
+                    return;
+                }
+
+                window.location.href = "/";
+
+            } catch (error) {
+                console.error("Customer logout error:", error);
+                alert("Something went wrong. Please try again.");
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

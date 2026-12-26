@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Learn how to prepare a delicious and healthy meal with Foodies.">
+
+    <title>Healthy Meal | Foodies</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/general.css">
+    <link rel="stylesheet" href="./css/queries.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="/">
+            <img src="./Assets/Foodies Logo.svg" alt="Foodies Logo" class="logo">
+        </a>
+
+        <nav class="main-nav">
+            <ul class="main-nav-list">
+                <li><a class="main-nav-link" href="/">Home</a></li>
+                <li><a class="main-nav-link" href="/recipes">Recipes</a></li>
+                <li><a class="main-nav-link" href="/#pricing">Pricing</a></li>
+                <li><a class="main-nav-link" href="/#cta">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="recipe-details">
+            <div class="container">
+
+                <span class="subheading">Foodies Healthy Recipe</span>
+
+                <h1 class="heading-secondary">Healthy Meal</h1>
+
+                <p class="recipe-description">
+                    Enjoy a delicious and nutritious meal prepared with
+                    fresh vegetables and quality ingredients. A great
+                    choice for a balanced and healthy lifestyle.
+                </p>
+
+                <img src="./Assets/meals/meal-2.jpg" alt="Healthy Meal" class="recipe-detail-img" />
+                <div class="recipe-ingredients">
+
+                    <h2>Ingredients</h2>
+
+                    <ul>
+                        <li>1 cup cooked brown rice</li>
+                        <li>150g grilled chicken breast</li>
+                        <li>1 cup fresh broccoli</li>
+                        <li>1 medium carrot</li>
+                        <li>½ cup green peas</li>
+                        <li>1 tablespoon olive oil</li>
+                        <li>Salt and black pepper to taste</li>
+                    </ul>
+
+                </div>
+                <div class="recipe-instructions">
+
+                    <h2>Cooking Instructions</h2>
+
+                    <ol>
+                        <li>Wash the broccoli, carrot and green peas.</li>
+                        <li>Cook the brown rice according to the package instructions.</li>
+                        <li>Season the chicken breast with salt and black pepper.</li>
+                        <li>Heat olive oil in a frying pan.</li>
+                        <li>Grill the chicken until fully cooked.</li>
+                        <li>Steam the broccoli, carrots and green peas until tender.</li>
+                        <li>Serve the chicken with brown rice and vegetables.</li>
+                        <li>Enjoy your healthy meal!</li>
+                    </ol>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Foodies. All rights reserved.</p>
+            <a href="/recipes">Back to Recipes</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>

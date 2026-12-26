@@ -4,146 +4,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Foodies Admin Login</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f5f7;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .login-container {
-            background: white;
-            width: 100%;
-            max-width: 400px;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px #00000015;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #777;
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            margin: 15px 0 8px;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 20px;
-            background: #e85d04;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #c94b00;
-        }
-
-        #message {
-            margin-top: 15px;
-            text-align: center;
-            color: #d33;
-        }
-    </style>
+    <title>Login - Foodies Restaurant</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/general.css">
 </head>
 
 <body>
 
-    <div class="login-container">
+    <section class="section-cta">
+        <div class="container">
+            <div class="cta">
+                <div class="cta-text-box">
+                    <h2 class="heading-secondary">Welcome Back!</h2>
+                    <p class="cta-text">Log in to your Foodies account.</p>
 
-        <h1>Foodies Admin</h1>
+                    <form id="loginForm" class="cta-form">
 
-        <p class="subtitle">Sign in to manage your dashboard</p>
+                        <div>
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+                        </div>
 
-        <form id="loginForm">
+                        <div>
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" name="password" placeholder="Enter your password"
+                                required>
+                        </div>
 
-            <label for="username">Username</label>
+                        <button type="submit" class="btn btn-form">
+                            Log In
+                        </button>
 
-            <input type="text" id="username" placeholder="Enter username" autocomplete="username" required>
+                    </form>
 
-            <label for="password">Password</label>
+                    <p id="loginMessage" role="status"></p>
 
-            <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required>
-
-            <button type="submit">Login</button>
-
-            <p id="message" role="alert"></p>
-
-        </form>
-
-    </div>
-
+                    <p>
+                        Don't have an account?
+                        <a href="/#cta">Create an account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    ```html
     <script>
-        const loginForm = document.getElementById("loginForm");
-        const message = document.getElementById("message");
-
-        loginForm.addEventListener("submit", async (event) => {
+        document.getElementById("loginForm").addEventListener("submit", async function (event) {
             event.preventDefault();
 
-            const username = document.getElementById("username").value;
-            const password = document.getElementById("password").value;
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const message = document.getElementById("loginMessage");
 
-            message.textContent = "Checking login details...";
+            message.textContent = "Logging in...";
 
             try {
-                const response = await fetch("/api/admin/login", {
+                const response = await fetch("/api/user/login", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({
-                        username,
-                        password
-                    })
+                    credentials: "same-origin",
+                    body: JSON.stringify({ email, password })
                 });
 
                 const data = await response.json();
 
                 if (!response.ok) {
-                    message.textContent = data.error;
+                    message.textContent = data.message || "Login failed.";
                     return;
                 }
 
-                window.location.href = "/admin";
+                const returnTo = sessionStorage.getItem("foodiesReturnTo");
+
+                if (returnTo === "checkout") {
+                    sessionStorage.removeItem("foodiesReturnTo");
+                    window.location.href = "/?checkout=1";
+                } else {
+                    window.location.hrewindow.location.href = "/dashboard"; f = "/account.html";
+                }
 
             } catch (error) {
-                message.textContent = "Unable to connect to the server.";
+                console.error("Login error:", error);
+                message.textContent = "Unable to log in. Please try again.";
             }
         });
     </script>
-
 </body>
 
 </html>

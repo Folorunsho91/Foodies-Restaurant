@@ -15,7 +15,9 @@
     "express": "^4.21.2",
     "express-rate-limit": "^8.7.5",
     "express-session": "^1.19.0",
-    "mongoose": "^8.9.5"
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.4"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

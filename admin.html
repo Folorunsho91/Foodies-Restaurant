@@ -58,9 +58,31 @@
                     <i class="fas fa-user-group"></i>
                     <span>Registered Users</span>
                 </a>
+
+                <a href="#branch-management">
+                    <i class="fas fa-store"></i>
+                    <span>Branch Management</span>
+                </a>
+
+                <a href="#stock-reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Stock Reports</span>
+                </a>
+
                 <a href="#activity-log">
                     <i class="fas fa-history"></i>
                     <span>Activity Log</span>
+                </a>
+
+
+                <a href="#meal-management">
+                    <i class="fas fa-utensils"></i>
+                    <span>Meal Management</span>
+                </a>
+
+                <a href="#orders-management">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders Management</span>
                 </a>
 
             </nav>
@@ -150,6 +172,25 @@
                 </div>
             </div>
 
+            <!-- FOODIES STOCK REPORTS -->
+            <div class="table-container" id="stock-reports">
+
+                <h2>Foodies Stock Reports & Analytics</h2>
+
+                <p>Monitor stock levels, restocking activities, adjustments and transfers across Foodies branches.</p>
+
+                <div id="stockReportMessage"></div>
+
+                <button type="button" id="loadStockReportsBtn">
+                    Generate Stock Reports
+                </button>
+
+                <div id="stockReportsList" style="margin-top: 20px;">
+                    <p>Click Generate Stock Reports to view your stock reports.</p>
+                </div>
+
+            </div>
+
             <div class="table-container" id="monthly-totals">
                 <h2>Monthly Registration Totals</h2>
 
@@ -184,7 +225,6 @@
                 <h2>Registered Users</h2>
 
                 <div class="search-controls">
-
                     <input type="text" id="searchUsers" placeholder="Search by name or email...">
 
                     <select id="referralFilter">
@@ -196,10 +236,7 @@
                         <option value="other">Other</option>
                     </select>
 
-                    <button type="button" id="exportBtn">
-                        Export CSV
-                    </button>
-
+                    <button type="button" id="exportBtn">Export CSV</button>
                 </div>
 
                 <table>
@@ -212,37 +249,546 @@
                             <th>Actions</th>
                         </tr>
                     </thead>
-
                     <tbody id="signupTable"></tbody>
                 </table>
 
-                <!-- Pagination Controls -->
                 <div class="pagination">
-                    <button type="button" id="prevBtn" disabled>
-                        Previous
-                    </button>
-
+                    <button type="button" id="prevBtn" disabled>Previous</button>
                     <span id="pageInfo">Page 1 of 1</span>
-
-                    <button type="button" id="nextBtn" disabled>
-                        Next
-                    </button>
+                    <button type="button" id="nextBtn" disabled>Next</button>
                 </div>
 
                 <p id="message"></p>
 
             </div>
 
-    </div>
+            <!-- BRANCH MANAGEMENT -->
+            <div class="table-container" id="branch-management">
 
-    <!-- Activity Log -->
-    <div class="table-container" id="activity-log">
-        <h2>Activity Log</h2>
-        <p>Recent administrator and user activities.</p>
+                <h2>Foodies Branch Management</h2>
+                <p>Manage all Foodies restaurant branches across different locations.</p>
 
-        <div class="activity-log-list" id="activityLogList">
-            <p>Loading activities...</p>
-        </div>
+                <div id="branchMessage"></div>
+
+                <button type="button" id="showAddBranchBtn">
+                    <i class="fas fa-plus"></i> Add New Branch
+                </button>
+
+                <!-- BRANCH LIST -->
+                <div id="branchList" style="margin-top: 20px;">
+                    <p>Loading branches...</p>
+                </div>
+
+                <!-- ADD BRANCH FORM -->
+                <div id="addBranchForm" style="display: none; margin-top: 25px; padding: 20px; border: 1px solid #ddd;">
+
+                    <h3 id="branchFormTitle">Add New Foodies Branch</h3>
+
+                    <input type="hidden" id="editingBranchId">
+
+                    <label>Branch Name</label>
+                    <input type="text" id="branchName" placeholder="e.g. Foodies Ikeja">
+
+                    <label>Branch Code</label>
+                    <input type="text" id="branchCode" placeholder="e.g. IKJ001">
+
+                    <label>State</label>
+                    <input type="text" id="branchState" placeholder="e.g. Lagos">
+
+                    <label>City</label>
+                    <input type="text" id="branchCity" placeholder="e.g. Ikeja">
+
+                    <label>Full Address (optional until premises are confirmed)</label>
+                    <input type="text" id="branchAddress" placeholder="Branch address">
+
+                    <label>Phone Number</label>
+                    <input type="text" id="branchPhone" placeholder="Branch phone number">
+
+                    <br><br>
+
+                    <button type="button" id="saveBranchBtn">Save Branch</button>
+                    <button type="button" id="cancelBranchBtn">Cancel</button>
+
+                </div>
+
+            </div>
+
+            <!-- BRANCH INVENTORY MANAGEMENT -->
+            <div class="table-container" id="branch-inventory">
+
+                <h2>Foodies Branch Inventory</h2>
+                <p>Manage meal stock and availability for each Foodies branch.</p>
+
+                <div id="inventoryMessage"></div>
+
+                <label for="inventoryBranchSelect">Select Foodies Branch</label>
+                <select id="inventoryBranchSelect">
+                    <option value="">Loading branches...</option>
+                </select>
+
+                <br><br>
+
+                <button type="button" id="loadInventoryBtn">
+                    View Branch Inventory
+                </button>
+
+                <button type="button" id="showAddInventoryBtn" disabled>
+                    Add Meal to Inventory
+                </button>
+
+                <div id="branchInventoryList" style="margin-top: 20px;">
+                    <p>Select a branch to view its inventory.</p>
+                </div>
+
+                <!-- ADD INVENTORY FORM -->
+                <div id="addInventoryForm"
+                    style="display: none; margin-top: 25px; padding: 20px; border: 1px solid #ddd;">
+
+                    <h3>Add Meal to Branch Inventory</h3>
+
+                    <label for="inventoryMealSelect">Select Meal</label>
+                    <select id="inventoryMealSelect">
+                        <option value="">Loading meals...</option>
+                    </select>
+
+                    <label for="inventoryStockQuantity">Stock Quantity</label>
+                    <input type="number" id="inventoryStockQuantity" min="0" step="1" value="0">
+
+                    <label for="inventoryLowStockThreshold">Low Stock Warning Level</label>
+                    <input type="number" id="inventoryLowStockThreshold" min="0" step="1" value="5">
+
+                    <br><br>
+
+                    <button type="button" id="saveInventoryBtn">
+                        Save Inventory
+                    </button>
+
+                    <button type="button" id="cancelInventoryBtn">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- FOODIES LOW STOCK ALERTS -->
+            <div class="table-container" id="low-stock-alerts">
+
+                <h2>Foodies Low Stock Alerts</h2>
+
+                <p>
+                    Monitor meals that need restocking across Foodies branches.
+                </p>
+
+                <div id="lowStockMessage"></div>
+
+                <button type="button" id="loadLowStockBtn">
+                    View Low Stock Alerts
+                </button>
+
+                <div id="lowStockList" style="margin-top: 20px;">
+                    <p>Click View Low Stock Alerts to check inventory.</p>
+                </div>
+
+            </div>
+            <!-- FOODIES EXPIRY DATE ALERTS -->
+            <div class="table-container" id="expiry-alerts">
+
+                <h2>Foodies Expiry Date Alerts</h2>
+
+                <p>
+                    Monitor expired meals and stock approaching its expiry date across Foodies branches.
+                </p>
+
+                <div id="expiryAlertMessage"></div>
+
+                <button type="button" id="loadExpiryAlertsBtn">
+                    View Expiry Alerts
+                </button>
+
+                <div id="expiryAlertList" style="margin-top: 20px;">
+                    <p>Click View Expiry Alerts to check stock expiry dates.</p>
+                </div>
+
+            </div>
+
+            <!-- FOODIES RESTOCK MANAGEMENT -->
+            <div class="table-container" id="restock-management">
+
+                <h2>Foodies Restock Management</h2>
+
+                <p>Record and monitor stock deliveries across Foodies branches.</p>
+
+                <div id="restockMessage"></div>
+
+                <label for="restockBranchSelect">Select Foodies Branch</label>
+                <select id="restockBranchSelect">
+                    <option value="">Loading branches...</option>
+                </select>
+
+                <br><br>
+
+                <label for="restockMealSelect">Select Meal</label>
+                <select id="restockMealSelect" disabled>
+                    <option value="">Select a branch first</option>
+                </select>
+
+                <br><br>
+
+                <label for="restockQuantity">Quantity Received</label>
+                <input type="number" id="restockQuantity" min="1" step="1">
+
+                <br><br>
+
+                <label for="restockSupplier">Supplier Name</label>
+                <input type="text" id="restockSupplier" maxlength="150">
+
+                <br><br>
+
+                <label for="restockDeliveryDate">Delivery Date</label>
+                <input type="date" id="restockDeliveryDate">
+
+                <br><br>
+
+                <label for="restockExpiryDate">Expiry Date</label>
+                <input type="date" id="restockExpiryDate" required>
+
+                <br><br>
+
+                <label for="restockNotes">Delivery Notes</label>
+                <textarea id="restockNotes" maxlength="500"></textarea>
+
+                <br><br>
+
+                <button type="button" id="saveRestockBtn">
+                    Record Stock Delivery
+                </button>
+
+            </div>
+
+            <!-- FOODIES RESTOCK HISTORY -->
+            <div class="table-container" id="restock-history">
+
+                <h2>Foodies Restock History</h2>
+
+                <p>View and track all stock deliveries across Foodies branches.</p>
+
+                <div id="restockHistoryMessage"></div>
+
+                <button type="button" id="loadRestockHistoryBtn">
+                    View Restock History
+                </button>
+
+                <div id="restockHistoryList" style="margin-top: 20px;">
+                    <p>Click View Restock History to see recorded deliveries.</p>
+                </div>
+
+            </div>
+
+            <!-- FOODIES STOCK TRANSFER MANAGEMENT -->
+            <div class="table-container" id="stock-transfer-management">
+                <h2>Foodies Stock Transfer Management</h2>
+                <p>Transfer meals and stock between Foodies branches.</p>
+
+                <div id="stockTransferMessage"></div>
+
+                <label for="transferFromBranch">Sending Branch</label>
+                <select id="transferFromBranch">
+                    <option value="">Loading branches...</option>
+                </select>
+                <br><br>
+
+                <label for="transferToBranch">Receiving Branch</label>
+                <select id="transferToBranch">
+                    <option value="">Select receiving branch</option>
+                </select>
+                <br><br>
+
+                <label for="transferMeal">Select Meal</label>
+                <select id="transferMeal" disabled>
+                    <option value="">Select sending branch first</option>
+                </select>
+                <br><br>
+
+                <label for="transferQuantity">Quantity to Transfer</label>
+                <input type="number" id="transferQuantity" min="1" step="1">
+                <br><br>
+
+                <label for="transferNotes">Transfer Notes</label>
+                <textarea id="transferNotes" maxlength="500"></textarea>
+                <br><br>
+
+                <button type="button" id="saveStockTransferBtn">
+                    Transfer Stock
+                </button>
+            </div>
+
+            <!-- STOCK TRANSFER HISTORY -->
+            <div class="table-container" id="stock-transfer-history">
+                <h2>Foodies Stock Transfer History</h2>
+                <p>View and monitor all stock transfers between Foodies branches.</p>
+
+                <div id="stockTransferHistoryMessage"></div>
+
+                <button type="button" id="loadStockTransferHistoryBtn">
+                    Load Transfer History
+                </button>
+
+                <div id="stockTransferHistoryList" style="margin-top: 20px;">
+                    <p>Click the button to view stock transfer history.</p>
+                </div>
+            </div>
+
+
+            <!-- STOCK ADJUSTMENT MANAGEMENT -->
+            <div class="table-container" id="stock-adjustment-management">
+                <h2>Foodies Stock Adjustment Management</h2>
+                <p>Correct stock quantities and record reasons for every adjustment.</p>
+
+                <div id="stockAdjustmentMessage"></div>
+
+                <label for="adjustmentBranch">Select Foodies Branch</label>
+                <select id="adjustmentBranch">
+                    <option value="">Select Branch</option>
+                </select>
+
+                <br><br>
+
+                <label for="adjustmentMeal">Select Meal</label>
+                <select id="adjustmentMeal">
+                    <option value="">Select Meal</option>
+                </select>
+
+                <br><br>
+
+                <label for="adjustmentType">Adjustment Type</label>
+                <select id="adjustmentType">
+                    <option value="">Select Adjustment Type</option>
+                    <option value="increase">Increase Stock</option>
+                    <option value="decrease">Decrease Stock</option>
+                </select>
+
+                <br><br>
+
+                <label for="adjustmentQuantity">Quantity</label>
+                <input type="number" id="adjustmentQuantity" min="1" step="1" placeholder="Enter quantity">
+
+                <br><br>
+
+                <label for="adjustmentReason">Reason for Adjustment</label>
+                <textarea id="adjustmentReason" placeholder="Explain why stock is being adjusted"></textarea>
+
+                <br><br>
+
+                <button type="button" id="saveStockAdjustmentBtn">
+                    Save Stock Adjustment
+                </button>
+
+                <button type="button" id="loadStockAdjustmentHistoryBtn">
+                    View Adjustment History
+                </button>
+
+                <div id="stockAdjustmentHistoryList" style="margin-top: 20px;">
+                    <p>No adjustment history loaded yet.</p>
+                </div>
+            </div>
+
+
+            <!-- FOODIES STOCK MOVEMENT HISTORY -->
+            <div class="table-container" id="stock-movement-history">
+                <h2>Foodies Stock Movement History</h2>
+                <p>Monitor all stock deliveries, branch transfers and stock adjustments.</p>
+
+                <div id="stockMovementMessage"></div>
+
+                <button type="button" id="loadStockMovementsBtn">
+                    Load Stock Movement History
+                </button>
+
+                <div id="stockMovementList" style="margin-top: 20px;">
+                    <p>Click the button to view stock movement history.</p>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="table-container" id="activity-log">
+                <h2>Activity Log</h2>
+                <p>Recent administrator and user activities.</p>
+
+                <div class="activity-log-list" id="activityLogList">
+                    <p>Loading activities...</p>
+                </div>
+            </div>
+
+            <!-- MEAL MANAGEMENT -->
+            <div class="table-container" id="meal-management">
+
+                <h2>Meal Management</h2>
+                <p>Manage your Foodies menu, meal prices and availability.</p>
+
+                <div id="mealMessage"></div>
+
+                <button type="button" onclick="openAddMealForm()">
+                    <i class="fas fa-plus"></i> Add New Meal
+                </button>
+
+                <div id="mealList">
+                    <p>Loading meals...</p>
+                </div>
+
+
+                <!-- ADD NEW MEAL FORM -->
+                <div id="addMealForm" style="margin-top: 25px; padding: 15px; border: 1px solid #ddd; display: none;">
+                    <h3>Add New Meal</h3>
+
+                    <label>Meal Name</label>
+                    <input type="text" id="newMealName" required>
+
+                    <label>Description</label>
+                    <textarea id="newMealDescription" required></textarea>
+
+                    <label>Category</label>
+                    <input type="text" id="newMealCategory" required>
+
+                    <label>NGN Price (₦)</label>
+                    <input type="number" id="newMealPriceNGN" min="0" step="0.01" required>
+
+                    <label>USD Price ($)</label>
+                    <input type="number" id="newMealPriceUSD" min="0" step="0.01" required>
+
+                    <label for="newMealImageFile">Meal Picture</label>
+                    <input type="file" id="newMealImageFile" accept="image/png,image/jpeg,image/webp" required>
+
+                    <label>
+                        <input type="checkbox" id="newMealAvailable">
+                        Meal Available
+                    </label>
+
+                    <br><br>
+
+                    <button type="button" onclick="saveNewMeal()">Save New Meal</button>
+                    <button type="button" onclick="closeAddMealForm()">Cancel</button>
+                </div>
+
+                <!-- EDIT MEAL FORM -->
+                <div id="editMealForm" style="display: none; margin-top: 25px;">
+
+                    <h3>Edit Meal</h3>
+
+                    <input type="hidden" id="editMealId">
+                    <input type="hidden" id="editMealImage">
+
+                    <label>Meal Name</label>
+                    <input type="text" id="editMealName" required>
+
+                    <label>Description</label>
+                    <textarea id="editMealDescription" required></textarea>
+
+                    <label>Category</label>
+                    <input type="text" id="editMealCategory" required>
+
+                    <label>NGN Price (₦)</label>
+                    <input type="number" id="editMealPriceNGN" min="0" step="0.01" required>
+
+                    <label>USD Price ($)</label>
+                    <input type="number" id="editMealPriceUSD" min="0" step="0.01" required>
+
+                    <label for="editMealImageFile">Upload New Meal Picture</label>
+                    <input type="file" id="editMealImageFile" accept="image/png,image/jpeg,image/webp">
+
+                    <label>
+                        <input type="checkbox" id="editMealAvailable">
+                        Meal Available
+                    </label>
+
+                    <br><br>
+
+                    <button type="button" onclick="saveMealChanges()">
+                        Save Changes
+                    </button>
+
+                    <button type="button" onclick="closeMealForm()">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- ORDERS MANAGEMENT -->
+            <div class="table-container" id="orders-management">
+
+                <h2>Orders Management</h2>
+                <p>View customer orders, meal details and payment totals.</p>
+
+                <p id="ordersMessage">Loading orders...</p>
+
+
+                <!-- ORDER SEARCH AND FILTER -->
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 15px 0;">
+
+                    <input type="text" id="orderSearch" placeholder="Search customer name or phone..."
+                        style="padding: 10px; min-width: 220px;">
+
+                    <select id="orderStatusFilter" style="padding: 10px;">
+                        <option value="All">All Orders</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Preparing">Preparing</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+
+                <button type="button" id="exportOrdersBtn"
+                    style="background: #16a34a; color: white; padding: 10px 16px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 15px;">
+                    <i class="fas fa-file-csv"></i> Export Orders
+                </button>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Meals Ordered</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>View Details</th>
+                                <th>Actions</th>
+                                <th>Order Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTable">
+                            <tr>
+                                <td colspan="7">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- ORDER DETAILS MODAL -->
+            <div id="orderDetailsModal"
+                style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
+
+                <div
+                    style="background: white; padding: 25px; border-radius: 10px; width: 100%; max-width: 600px; max-height: 85vh; overflow-y: auto;">
+
+                    <h2>Order Details</h2>
+
+                    <div id="orderDetailsContent"></div>
+
+                    <button type="button" id="closeOrderDetails"
+                        style="margin-top: 20px; padding: 10px 18px; cursor: pointer;">
+                        Close
+                    </button>
+
+                </div>
+            </div>
 
         </main>
     </div>
@@ -364,6 +910,8 @@
 
                     table.appendChild(row);
                 });
+
+
 
             } catch (error) {
                 message.textContent = error.message;
@@ -909,11 +1457,2716 @@
             }
         }
 
+        // LOAD MEALS INTO ADMIN DASHBOARD
+        async function loadAdminMeals() {
+            const mealList = document.getElementById("mealList");
+
+            try {
+                const response = await fetch("/api/admin/meals");
+
+                if (!response.ok) {
+                    throw new Error("Could not load meals");
+                }
+
+                const data = await response.json();
+
+                if (!data.success || data.meals.length === 0) {
+                    mealList.innerHTML = "<p>No meals found.</p>";
+                    return;
+                }
+
+                mealList.innerHTML = data.meals.map(meal => `
+            <div class="meal-admin-item">
+                <img
+                    src="${escapeHTML(meal.image)}"
+                    alt="${escapeHTML(meal.name)}"
+                    width="100"
+                >
+
+               <div>
+    <h3>${escapeHTML(meal.name)}</h3>
+    <p>${escapeHTML(meal.category)}</p>
+    <p>NGN: ₦${meal.priceNGN}</p>
+    <p>USD: $${meal.priceUSD}</p>
+    <p>Status: ${meal.isAvailable ? "Available" : "Unavailable"}</p>
+
+    <button class="edit-meal-btn" onclick="editMeal('${meal._id}')">
+        Edit Meal
+    </button>
+</div>
+            </div>
+        `).join("");
+
+            } catch (error) {
+                console.error("Meal loading error:", error);
+                mealList.innerHTML = "<p>Unable to load meals.</p>";
+            }
+        }
+        // OPEN EDIT MEAL FORM
+        async function editMeal(mealId) {
+            try {
+                const response = await fetch("/api/admin/meals");
+
+                if (!response.ok) {
+                    throw new Error("Unable to retrieve meals.");
+                }
+
+                const data = await response.json();
+
+                const meal = data.meals.find(item => item._id === mealId);
+
+                if (!meal) {
+                    alert("Meal not found.");
+                    return;
+                }
+
+                document.getElementById("editMealId").value = meal._id;
+                document.getElementById("editMealName").value = meal.name;
+                document.getElementById("editMealDescription").value = meal.description;
+                document.getElementById("editMealCategory").value = meal.category;
+                document.getElementById("editMealPriceNGN").value = meal.priceNGN;
+                document.getElementById("editMealPriceUSD").value = meal.priceUSD;
+                document.getElementById("editMealImage").value = meal.image;
+                document.getElementById("editMealAvailable").checked = meal.isAvailable;
+
+                document.getElementById("editMealForm").style.display = "block";
+
+                document.getElementById("editMealForm").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            } catch (error) {
+                console.error("Edit meal error:", error);
+                alert("Unable to open meal editor.");
+            }
+        }
+
+        // SAVE MEAL CHANGES
+        async function saveMealChanges() {
+            const mealId = document.getElementById("editMealId").value;
+
+            const name = document.getElementById("editMealName").value.trim();
+            const description = document.getElementById("editMealDescription").value.trim();
+            const category = document.getElementById("editMealCategory").value.trim();
+
+            const priceNGN = Number(document.getElementById("editMealPriceNGN").value);
+            const priceUSD = Number(document.getElementById("editMealPriceUSD").value);
+
+            let image = document.getElementById("editMealImage").value;
+            const imageFile = document.getElementById("editMealImageFile").files[0];
+
+            const isAvailable = document.getElementById("editMealAvailable").checked;
+
+            if (!name || !description || !category ||
+                document.getElementById("editMealPriceNGN").value === "" ||
+                document.getElementById("editMealPriceUSD").value === "") {
+                alert("Please complete all meal fields.");
+                return;
+            }
+
+            if (!Number.isFinite(priceNGN) || priceNGN < 0 ||
+                !Number.isFinite(priceUSD) || priceUSD < 0) {
+                alert("Please enter valid meal prices.");
+                return;
+            }
+
+            if (imageFile) {
+                if (!["image/jpeg", "image/png", "image/webp"].includes(imageFile.type)) {
+                    alert("Only JPG, PNG, and WebP images are allowed.");
+                    return;
+                }
+
+                if (imageFile.size > 5 * 1024 * 1024) {
+                    alert("Image size must not exceed 5 MB.");
+                    return;
+                }
+            }
+
+            try {
+                // UPLOAD NEW IMAGE IF ONE WAS SELECTED
+                if (imageFile) {
+                    const imageFormData = new FormData();
+                    imageFormData.append("mealImage", imageFile);
+
+                    const uploadResponse = await fetch("/api/admin/meals/upload-image", {
+                        method: "POST",
+                        body: imageFormData
+                    });
+
+                    const uploadResult = await uploadResponse.json();
+
+                    if (!uploadResponse.ok || !uploadResult.success) {
+                        throw new Error(uploadResult.message || "Image upload failed.");
+                    }
+
+                    image = uploadResult.image;
+                }
+
+                // SAVE MEAL DETAILS
+                const response = await fetch(`/api/admin/meals/${encodeURIComponent(mealId)}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        description,
+                        category,
+                        priceNGN,
+                        priceUSD,
+                        image,
+                        isAvailable
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Unable to update meal.");
+                }
+
+                const message = document.getElementById("mealMessage");
+                message.textContent = "Meal updated successfully!";
+                message.style.color = "green";
+
+                closeMealForm();
+                await loadAdminMeals();
+
+            } catch (error) {
+                console.error("Save meal error:", error);
+                alert(error.message || "Unable to update meal.");
+            }
+        }
+
+
+        // OPEN ADD MEAL FORM
+        function openAddMealForm() {
+            document.getElementById("addMealForm").style.display = "block";
+
+            document.getElementById("addMealForm").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        // CLOSE ADD MEAL FORM
+        function closeAddMealForm() {
+            document.getElementById("addMealForm").style.display = "none";
+        }
+
+
+        // SAVE NEW MEAL WITH UPLOADED IMAGE
+        async function saveNewMeal() {
+            const name = document.getElementById("newMealName").value.trim();
+            const description = document.getElementById("newMealDescription").value.trim();
+            const category = document.getElementById("newMealCategory").value.trim();
+            const priceNGN = Number(document.getElementById("newMealPriceNGN").value);
+            const priceUSD = Number(document.getElementById("newMealPriceUSD").value);
+            const imageFile = document.getElementById("newMealImageFile").files[0];
+            const isAvailable = document.getElementById("newMealAvailable").checked;
+
+            const message = document.getElementById("mealMessage");
+            if (imageFile && !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type)) {
+                message.textContent = "Only JPG, PNG, and WebP images are allowed.";
+                return;
+            }
+
+            if (imageFile && imageFile.size > 5 * 1024 * 1024) {
+                message.textContent = "Image size must not exceed 5 MB.";
+                return;
+            }
+
+            if (!name || !description || !category || !imageFile) {
+                message.textContent = "Please complete all meal fields and select an image.";
+                return;
+            }
+
+            if (
+                !Number.isFinite(priceNGN) || priceNGN < 0 ||
+                !Number.isFinite(priceUSD) || priceUSD < 0
+            ) {
+                message.textContent = "Please enter valid meal prices.";
+                return;
+            }
+
+            try {
+                // STEP 1: UPLOAD IMAGE
+                const imageFormData = new FormData();
+                imageFormData.append("mealImage", imageFile);
+
+                const uploadResponse = await fetch("/api/admin/meals/upload-image", {
+                    method: "POST",
+                    body: imageFormData
+                });
+
+                const uploadResult = await uploadResponse.json();
+
+                if (!uploadResponse.ok || !uploadResult.success) {
+                    throw new Error(uploadResult.message || "Image upload failed.");
+                }
+
+                // STEP 2: SAVE MEAL DETAILS
+                const mealResponse = await fetch("/api/admin/meals", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        description,
+                        category,
+                        priceNGN,
+                        priceUSD,
+                        image: uploadResult.image,
+                        isAvailable
+                    })
+                });
+
+                const mealResult = await mealResponse.json();
+
+                if (!mealResponse.ok || !mealResult.success) {
+                    throw new Error(mealResult.message || "Unable to save meal.");
+                }
+
+                message.textContent = "New meal added successfully!";
+                message.style.color = "green";
+
+                document.getElementById("addMealForm").reset();
+                document.getElementById("addMealForm").style.display = "none";
+
+                await loadAdminMeals();
+
+            } catch (error) {
+                console.error("Error adding meal:", error);
+                message.textContent = error.message || "Something went wrong.";
+                message.style.color = "red";
+            }
+        }
+
+        // CLOSE EDIT MEAL FORM
+        function closeMealForm() {
+            document.getElementById("editMealForm").style.display = "none";
+        }
+
         // Load activities when dashboard opens
         loadActivityLog();
+        loadAdminMeals();
 
         // Refresh activity log every 30 seconds
         setInterval(loadActivityLog, 30000);
+
+        // LOAD CUSTOMER ORDERS
+        async function loadAdminOrders() {
+            const ordersTable = document.getElementById("ordersTable");
+            const ordersMessage = document.getElementById("ordersMessage");
+
+            try {
+                const response = await fetch("/api/admin/orders");
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Could not load customer orders.");
+                }
+
+                const data = await response.json();
+
+                ordersTable.replaceChildren();
+
+                if (!data.orders || data.orders.length === 0) {
+                    ordersMessage.textContent = "No customer orders found.";
+                    return;
+                }
+
+                ordersMessage.textContent = `Total orders: ${data.total}`;
+
+                // SEARCH AND FILTER ORDERS
+                const searchTerm = document.getElementById("orderSearch").value.trim().toLowerCase();
+
+                const selectedStatus = document.getElementById("orderStatusFilter").value;
+
+                const filteredOrders = data.orders.filter(order => {
+                    const customerName = (order.customerName || "").toLowerCase();
+                    const customerPhone = (order.customerPhone || "").toLowerCase();
+
+                    const matchesSearch =
+                        customerName.includes(searchTerm) ||
+                        customerPhone.includes(searchTerm);
+
+                    const matchesStatus =
+                        selectedStatus === "All" || order.status === selectedStatus;
+
+                    return matchesSearch && matchesStatus;
+                });
+
+                filteredOrders.forEach(order => {
+                    const row = document.createElement("tr");
+
+                    const meals = (order.items || []).map(item =>
+                        `${item.foodName} × ${item.quantity}`
+                    ).join(", ");
+
+                    const values = [
+                        order._id,
+                        order.customerName,
+                        order.customerPhone,
+                        meals,
+                        `₦${Number(order.totalAmount).toLocaleString("en-NG")}`
+                    ];
+
+                    values.forEach(value => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value || "N/A";
+                        row.appendChild(cell);
+                    });
+
+                    // Status dropdown
+                    const statusCell = document.createElement("td");
+                    const statusSelect = document.createElement("select");
+
+                    const allowedStatuses = [
+                        "Pending",
+                        "Confirmed",
+                        "Preparing",
+                        "Delivered",
+                        "Cancelled"
+                    ];
+
+                    let savedStatus = order.status || "Pending";
+
+                    allowedStatuses.forEach(status => {
+                        const option = document.createElement("option");
+                        option.value = status;
+                        option.textContent = status;
+                        statusSelect.appendChild(option);
+                    });
+
+                    statusSelect.value = savedStatus;
+
+                    function updateStatusColor() {
+                        const statusColors = {
+                            Pending: "#f59e0b",
+                            Confirmed: "#3b82f6",
+                            Preparing: "#8b5cf6",
+                            Delivered: "#16a34a",
+                            Cancelled: "#ef4444"
+                        };
+
+                        statusSelect.style.backgroundColor = statusColors[statusSelect.value];
+                        statusSelect.style.color = "#ffffff";
+                        statusSelect.style.fontWeight = "bold";
+                        statusSelect.style.border = "none";
+                        statusSelect.style.padding = "8px";
+                        statusSelect.style.borderRadius = "6px";
+                    }
+
+                    updateStatusColor();
+
+                    statusSelect.addEventListener("change", updateStatusColor);
+
+                    statusSelect.addEventListener("change", async () => {
+                        console.log("Order status dropdown changed:", order._id, statusSelect.value);
+                        const newStatus = statusSelect.value;
+                        statusSelect.disabled = true;
+
+                        try {
+                            const response = await fetch(
+                                `/api/admin/orders/${encodeURIComponent(order._id)}/status`,
+                                {
+                                    method: "PUT",
+                                    headers: {
+                                        "Content-Type": "application/json"
+                                    },
+                                    body: JSON.stringify({ status: newStatus })
+                                }
+                            );
+
+                            const result = await response.json();
+
+                            if (!response.ok) {
+                                throw new Error(result.message || "Could not update order status.");
+                            }
+
+                            savedStatus = newStatus;
+                            ordersMessage.textContent = `Order status updated to ${newStatus}.`;
+
+                        } catch (error) {
+                            statusSelect.value = savedStatus;
+                            ordersMessage.textContent = error.message;
+
+                        } finally {
+                            statusSelect.disabled = false;
+                        }
+                    });
+
+                    statusCell.appendChild(statusSelect);
+                    row.appendChild(statusCell);
+
+                    // View Order Details button
+                    const detailsCell = document.createElement("td");
+                    const detailsButton = document.createElement("button");
+
+                    detailsButton.textContent = "View Details";
+                    detailsButton.type = "button";
+
+                    detailsButton.addEventListener("click", () => {
+                        showOrderDetails(order);
+                    });
+
+                    detailsCell.appendChild(detailsButton);
+                    row.appendChild(detailsCell);
+
+                    // Delete Order button
+                    const deleteCell = document.createElement("td");
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.textContent = "Delete Order";
+                    deleteButton.type = "button";
+                    deleteButton.style.backgroundColor = "#dc2626";
+                    deleteButton.style.color = "#ffffff";
+                    deleteButton.style.padding = "8px";
+                    deleteButton.style.border = "none";
+                    deleteButton.style.borderRadius = "5px";
+                    deleteButton.style.cursor = "pointer";
+
+                    deleteButton.addEventListener("click", async () => {
+                        const confirmDelete = confirm(
+                            "Are you sure you want to permanently delete this order?"
+                        );
+
+                        if (!confirmDelete) return;
+
+                        deleteButton.disabled = true;
+
+                        try {
+                            const response = await fetch(
+                                `/api/admin/orders/${encodeURIComponent(order._id)}`,
+                                { method: "DELETE" }
+                            );
+
+                            const result = await response.json();
+
+                            if (!response.ok) {
+                                throw new Error(result.message || "Could not delete order.");
+                            }
+
+                            ordersMessage.textContent = "Order deleted successfully.";
+                            loadAdminOrders();
+
+                        } catch (error) {
+                            ordersMessage.textContent = error.message;
+                            deleteButton.disabled = false;
+                        }
+                    });
+
+                    deleteCell.appendChild(deleteButton);
+                    row.appendChild(deleteCell);
+
+                    // Order date
+                    const dateCell = document.createElement("td");
+                    dateCell.textContent = new Date(order.createdAt).toLocaleString("en-NG");
+                    row.appendChild(dateCell);
+
+                    ordersTable.appendChild(row);
+                });
+
+            } catch (error) {
+                console.error("Orders loading error:", error);
+                ordersMessage.textContent = error.message;
+            }
+        }
+
+        // Load orders when dashboard opens
+        loadAdminOrders();
+
+        // DISPLAY ORDER DETAILS
+        function showOrderDetails(order) {
+            const modal = document.getElementById("orderDetailsModal");
+            const content = document.getElementById("orderDetailsContent");
+
+            const meals = (order.items || []).map(item => `
+        <li>
+            ${item.foodName} × ${item.quantity}
+            — ₦${Number(item.price * item.quantity).toLocaleString("en-NG")}
+        </li>
+    `).join("");
+
+            content.innerHTML = `
+        <p><strong>Order ID:</strong> ${order._id}</p>
+        <p><strong>Customer:</strong> ${order.customerName}</p>
+        <p><strong>Phone:</strong> ${order.customerPhone}</p>
+        <p><strong>Email:</strong> ${order.customerEmail}</p>
+        <p><strong>Delivery Address:</strong> ${order.deliveryAddress || "Not provided"}</p>
+        <h3>Meals Ordered</h3>
+        <ul>${meals || "<li>No meals listed</li>"}</ul>
+        <p><strong>Total Amount:</strong> ₦${Number(order.totalAmount).toLocaleString("en-NG")}</p>
+        <p><strong>Status:</strong> ${order.status}</p>
+        <p><strong>Order Date:</strong> ${new Date(order.createdAt).toLocaleString("en-NG")}</p>
+    `;
+
+            modal.style.display = "flex";
+        }
+
+        // CLOSE ORDER DETAILS WINDOW
+        document.getElementById("closeOrderDetails").addEventListener("click", () => {
+            document.getElementById("orderDetailsModal").style.display = "none";
+        });
+
+        // ORDER SEARCH EVENT
+        document.getElementById("orderSearch").addEventListener("input", () => {
+            loadAdminOrders();
+        });
+
+        // ORDER STATUS FILTER EVENT
+        document.getElementById("orderStatusFilter").addEventListener("change", () => {
+            loadAdminOrders();
+        });
+
+        // EXPORT CUSTOMER ORDERS TO CSV
+        document.getElementById("exportOrdersBtn").addEventListener("click", async () => {
+            try {
+                const response = await fetch("/api/admin/orders");
+
+                if (!response.ok) {
+                    throw new Error("Could not export customer orders.");
+                }
+
+                const data = await response.json();
+
+                const searchTerm = document.getElementById("orderSearch").value.trim().toLowerCase();
+                const selectedStatus = document.getElementById("orderStatusFilter").value;
+
+                const filteredOrders = data.orders.filter(order => {
+                    const name = (order.customerName || "").toLowerCase();
+                    const phone = (order.customerPhone || "").toLowerCase();
+
+                    const matchesSearch =
+                        name.includes(searchTerm) || phone.includes(searchTerm);
+
+                    const matchesStatus =
+                        selectedStatus === "All" || order.status === selectedStatus;
+
+                    return matchesSearch && matchesStatus;
+                });
+
+                if (filteredOrders.length === 0) {
+                    alert("There are no orders to export.");
+                    return;
+                }
+
+                const headers = [
+                    "Order ID",
+                    "Customer Name",
+                    "Phone",
+                    "Email",
+                    "Meals Ordered",
+                    "Total Amount",
+                    "Status",
+                    "Delivery Address",
+                    "Order Date"
+                ];
+
+                const escapeCsv = value => {
+                    let text = String(value ?? "");
+
+                    if (/^[=+\-@\t\r]/.test(text)) {
+                        text = "'" + text;
+                    }
+
+                    return `"${text.replace(/"/g, '""')}"`;
+                };
+
+                const rows = filteredOrders.map(order => [
+                    order._id,
+                    order.customerName,
+                    order.customerPhone,
+                    order.customerEmail,
+                    (order.items || []).map(item =>
+                        `${item.foodName} x ${item.quantity}`
+                    ).join(", "),
+                    order.totalAmount,
+                    order.status,
+                    order.deliveryAddress || "",
+                    new Date(order.createdAt).toLocaleString("en-NG")
+                ]);
+
+                const csvContent = [
+                    headers.map(escapeCsv).join(","),
+                    ...rows.map(row => row.map(escapeCsv).join(","))
+                ].join("\r\n");
+
+                const blob = new Blob(["\uFEFF" + csvContent], {
+                    type: "text/csv;charset=utf-8;"
+                });
+
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+
+                link.href = url;
+                link.download = "foodies-orders.csv";
+                link.click();
+
+                URL.revokeObjectURL(url);
+
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+        // ======================================
+        // FOODIES BRANCH MANAGEMENT
+        // ======================================
+
+        const branchList = document.getElementById("branchList");
+        const branchMessage = document.getElementById("branchMessage");
+
+        const showAddBranchBtn = document.getElementById("showAddBranchBtn");
+        const addBranchForm = document.getElementById("addBranchForm");
+        const saveBranchBtn = document.getElementById("saveBranchBtn");
+        const cancelBranchBtn = document.getElementById("cancelBranchBtn");
+
+
+        // LOAD FOODIES BRANCHES
+        async function loadFoodiesBranches() {
+            try {
+                const response = await fetch("/api/admin/branches");
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load branches.");
+                }
+
+                if (data.branches.length === 0) {
+                    branchList.textContent = "No branches found.";
+                    return;
+                }
+
+                branchList.innerHTML = `
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Branch Name</th>
+                            <th>Branch Code</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Default</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${data.branches.map(branch => `
+                            <tr>
+                                <td>${escapeHTML(branch.branchName)}</td>
+                                <td>${escapeHTML(branch.branchCode)}</td>
+                                <td>
+                                    ${escapeHTML(branch.city)},
+                                    ${escapeHTML(branch.state)}
+                                </td>
+                                <td>${branch.isActive ? "Active" : "Inactive"}</td>
+                                <td>${branch.isDefault ? "Yes" : "No"}</td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        onclick="editFoodiesBranch('${branch._id}')">
+                                        Edit
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onclick="toggleFoodiesBranch('${branch._id}', ${!branch.isActive})">
+                                        ${branch.isActive ? "Deactivate" : "Activate"}
+                                    </button>
+                                    ${branch.isActive && !branch.isDefault ? `
+                                        <button
+                                           type="button"
+                                            onclick="setDefaultFoodiesBranch('${branch._id}')">
+                                            Set as Default
+                                  </button>
+                                ` : ""}
+                                </td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+            } catch (error) {
+                console.error("Branch loading error:", error);
+                branchList.textContent = error.message;
+            }
+        }
+
+        // RESET BRANCH FORM
+        function resetBranchForm() {
+            document.getElementById("editingBranchId").value = "";
+
+            document.getElementById("branchName").value = "";
+            document.getElementById("branchCode").value = "";
+            document.getElementById("branchState").value = "";
+            document.getElementById("branchCity").value = "";
+            document.getElementById("branchAddress").value = "";
+            document.getElementById("branchPhone").value = "";
+
+            document.getElementById("branchFormTitle").textContent =
+                "Add New Foodies Branch";
+
+            saveBranchBtn.textContent = "Save Branch";
+        }
+
+        // OPEN ADD BRANCH FORM
+        showAddBranchBtn.addEventListener("click", () => {
+            resetBranchForm();
+            branchMessage.textContent = "";
+            addBranchForm.style.display = "block";
+        });
+
+        // CLOSE BRANCH FORM
+        cancelBranchBtn.addEventListener("click", () => {
+            addBranchForm.style.display = "none";
+            resetBranchForm();
+        });
+
+        // SAVE OR UPDATE BRANCH
+        saveBranchBtn.addEventListener("click", async () => {
+
+            const editingBranchId =
+                document.getElementById("editingBranchId").value;
+
+            const branchData = {
+                branchName: document.getElementById("branchName").value.trim(),
+                branchCode: document.getElementById("branchCode").value.trim(),
+                state: document.getElementById("branchState").value.trim(),
+                city: document.getElementById("branchCity").value.trim(),
+                address: document.getElementById("branchAddress").value.trim(),
+                phone: document.getElementById("branchPhone").value.trim()
+            };
+
+            if (!branchData.branchName || !branchData.branchCode ||
+                !branchData.state || !branchData.city) {
+
+                branchMessage.textContent =
+                    "Please complete the required branch fields.";
+                return;
+            }
+
+            try {
+                saveBranchBtn.disabled = true;
+
+                const response = await fetch(
+                    editingBranchId
+                        ? `/api/admin/branches/${encodeURIComponent(editingBranchId)}`
+                        : "/api/admin/branches",
+                    {
+                        method: editingBranchId ? "PUT" : "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(branchData)
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to save branch."
+                    );
+                }
+
+                branchMessage.textContent = editingBranchId
+                    ? "Branch updated successfully."
+                    : "Branch created successfully.";
+
+                resetBranchForm();
+                addBranchForm.style.display = "none";
+
+                await loadFoodiesBranches();
+
+            } catch (error) {
+                branchMessage.textContent = error.message;
+            } finally {
+                saveBranchBtn.disabled = false;
+            }
+        });
+
+
+        // EDIT FOODIES BRANCH
+        async function editFoodiesBranch(branchId) {
+            try {
+                const response = await fetch("/api/admin/branches");
+
+                if (!response.ok) {
+                    throw new Error("Unable to retrieve branch details.");
+                }
+
+                const data = await response.json();
+
+                const branch = data.branches.find(
+                    item => item._id === branchId
+                );
+
+                if (!branch) {
+                    throw new Error("Branch not found.");
+                }
+
+                document.getElementById("editingBranchId").value = branch._id;
+                document.getElementById("branchName").value = branch.branchName;
+                document.getElementById("branchCode").value = branch.branchCode;
+                document.getElementById("branchState").value = branch.state;
+                document.getElementById("branchCity").value = branch.city;
+                document.getElementById("branchAddress").value = branch.address || "";
+                document.getElementById("branchPhone").value = branch.phone || "";
+
+                document.getElementById("branchFormTitle").textContent =
+                    "Edit Foodies Branch";
+
+                saveBranchBtn.textContent = "Update Branch";
+                branchMessage.textContent = "";
+
+                addBranchForm.style.display = "block";
+
+                addBranchForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            } catch (error) {
+                branchMessage.textContent = error.message;
+            }
+        }
+
+
+        // ACTIVATE OR DEACTIVATE FOODIES BRANCH
+        async function toggleFoodiesBranch(branchId, newStatus) {
+
+            const action = newStatus ? "activate" : "deactivate";
+
+            const confirmed = confirm(
+                `Are you sure you want to ${action} this branch?`
+            );
+
+            if (!confirmed) return;
+
+            try {
+                const response = await fetch(
+                    `/api/admin/branches/${encodeURIComponent(branchId)}/status`,
+                    {
+                        method: "PATCH",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            isActive: newStatus
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to change branch status."
+                    );
+                }
+
+                branchMessage.textContent = data.message;
+
+                await loadFoodiesBranches();
+
+            } catch (error) {
+                branchMessage.textContent = error.message;
+            }
+        }
+
+
+        // SET DEFAULT FOODIES BRANCH
+        async function setDefaultFoodiesBranch(branchId) {
+            const confirmed = confirm(
+                "Are you sure you want to make this the default Foodies branch?"
+            );
+
+            if (!confirmed) return;
+
+            try {
+                const response = await fetch(
+                    `/api/admin/branches/${encodeURIComponent(branchId)}/default`,
+                    {
+                        method: "PATCH",
+                        headers: {
+                            "Content-Type": "application/json"
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to set default branch."
+                    );
+                }
+
+                branchMessage.textContent = data.message;
+
+                await loadFoodiesBranches();
+
+            } catch (error) {
+                branchMessage.textContent = error.message;
+            }
+        }
+
+
+        // ======================================
+        // FOODIES BRANCH INVENTORY MANAGEMENT
+        // ======================================
+
+        const inventoryBranchSelect =
+            document.getElementById("inventoryBranchSelect");
+
+        const inventoryMessage =
+            document.getElementById("inventoryMessage");
+
+        const loadInventoryBtn =
+            document.getElementById("loadInventoryBtn");
+
+        const showAddInventoryBtn =
+            document.getElementById("showAddInventoryBtn");
+
+        const branchInventoryList =
+            document.getElementById("branchInventoryList");
+
+        const addInventoryForm =
+            document.getElementById("addInventoryForm");
+
+
+
+        // LOAD AND DISPLAY SELECTED BRANCH INVENTORY
+        async function loadBranchInventory() {
+
+            const branchId = inventoryBranchSelect.value;
+
+            if (!branchId) {
+                inventoryMessage.textContent = "Please select a branch.";
+                return;
+            }
+
+            branchInventoryList.textContent = "Loading inventory...";
+
+            try {
+                const response = await fetch(
+                    `/api/admin/branch-inventory/${branchId}`
+                );
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to load branch inventory."
+                    );
+                }
+
+                branchInventoryList.innerHTML = "";
+
+                const heading = document.createElement("h3");
+                heading.textContent = `${data.branch} - Inventory`;
+                branchInventoryList.appendChild(heading);
+
+                if (data.inventory.length === 0) {
+                    const emptyMessage = document.createElement("p");
+                    emptyMessage.textContent =
+                        "No meals have been added to this branch inventory yet.";
+
+                    branchInventoryList.appendChild(emptyMessage);
+                    return;
+                }
+
+                const table = document.createElement("table");
+                table.style.width = "100%";
+                table.style.borderCollapse = "collapse";
+                const headers = [
+                    "Meal",
+                    "Category",
+                    "Stock Quantity",
+                    "Low Stock Warning",
+                    "Status",
+                    "Actions"
+                ];
+
+                const thead = document.createElement("thead");
+                const headerRow = document.createElement("tr");
+
+                headers.forEach(header => {
+                    const th = document.createElement("th");
+                    th.textContent = header;
+                    th.style.padding = "12px";
+                    th.style.borderBottom = "1px solid #ddd";
+                    th.style.textAlign = "left";
+
+                    headerRow.appendChild(th);
+                });
+
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+
+                const tbody = document.createElement("tbody");
+
+                data.inventory.forEach(item => {
+
+                    const row = document.createElement("tr");
+
+                    const mealName = item.mealId
+                        ? item.mealId.name
+                        : "Meal not found";
+
+                    const category = item.mealId
+                        ? item.mealId.category
+                        : "N/A";
+
+                    const status = !item.isAvailable || item.stockQuantity === 0
+                        ? "Out of Stock"
+                        : item.stockQuantity <= item.lowStockThreshold
+                            ? "Low Stock"
+                            : "In Stock";
+
+                    const values = [
+                        mealName,
+                        category,
+                        item.stockQuantity,
+                        item.lowStockThreshold,
+                        status
+                    ];
+
+                    values.forEach(value => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        cell.style.padding = "12px";
+                        cell.style.borderBottom = "1px solid #eee";
+
+                        row.appendChild(cell);
+                    });
+
+                    // ACTIONS COLUMN
+                    const actionCell = document.createElement("td");
+
+                    // UPDATE STOCK BUTTON
+                    const updateButton = document.createElement("button");
+                    updateButton.textContent = "Update Stock";
+                    updateButton.type = "button";
+
+                    updateButton.addEventListener("click", () => {
+                        updateBranchInventory(item);
+                    });
+
+                    actionCell.appendChild(updateButton);
+
+                    // DELETE INVENTORY BUTTON
+                    const deleteButton = document.createElement("button");
+                    deleteButton.textContent = "Delete";
+                    deleteButton.type = "button";
+                    deleteButton.style.marginLeft = "8px";
+                    deleteButton.style.backgroundColor = "#dc3545";
+                    deleteButton.style.color = "#ffffff";
+
+                    deleteButton.addEventListener("click", () => {
+                        deleteBranchInventory(item);
+                    });
+
+                    actionCell.appendChild(deleteButton);
+                    actionCell.style.padding = "12px";
+                    actionCell.style.borderBottom = "1px solid #eee";
+
+                    row.appendChild(actionCell);
+
+                    tbody.appendChild(row);
+                });
+
+                table.appendChild(tbody);
+                branchInventoryList.appendChild(table);
+
+            } catch (error) {
+                console.error("Branch inventory loading error:", error);
+
+                branchInventoryList.textContent = error.message;
+            }
+        }
+
+        // VIEW BRANCH INVENTORY BUTTON
+        loadInventoryBtn.addEventListener("click", () => {
+            loadBranchInventory();
+        });
+
+        // UPDATE EXISTING BRANCH INVENTORY
+        async function updateBranchInventory(item) {
+
+            const newStock = prompt(
+                `Enter new stock quantity for ${item.mealId.name}:`,
+                item.stockQuantity
+            );
+
+            if (newStock === null) return;
+
+            const newThreshold = prompt(
+                "Enter new low-stock warning level:",
+                item.lowStockThreshold
+            );
+
+            if (newThreshold === null) return;
+
+            if (
+                newStock.trim() === "" ||
+                newThreshold.trim() === "" ||
+                !Number.isInteger(Number(newStock)) ||
+                !Number.isInteger(Number(newThreshold)) ||
+                Number(newStock) < 0 ||
+                Number(newThreshold) < 0
+            ) {
+                alert("Please enter valid whole numbers of zero or greater.");
+                return;
+            }
+
+            try {
+                const branchId = inventoryBranchSelect.value;
+
+                const response = await fetch(
+                    `/api/admin/branches/${branchId}/inventory/${item._id}`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            stockQuantity: Number(newStock),
+                            lowStockThreshold: Number(newThreshold)
+                        })
+                    }
+                );
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to update inventory."
+                    );
+                }
+
+                inventoryMessage.textContent =
+                    "Inventory updated successfully!";
+
+                await loadBranchInventory();
+
+            } catch (error) {
+                console.error("Inventory update error:", error);
+                inventoryMessage.textContent = error.message;
+            }
+        }
+
+        // DELETE MEAL FROM BRANCH INVENTORY
+        async function deleteBranchInventory(item) {
+
+            const mealName = item.mealId
+                ? item.mealId.name
+                : "this meal";
+
+            const confirmed = confirm(
+                `Are you sure you want to remove ${mealName} from this branch inventory?`
+            );
+
+            if (!confirmed) return;
+
+            try {
+                const branchId = inventoryBranchSelect.value;
+
+                const response = await fetch(
+                    `/api/admin/branches/${branchId}/inventory/${item._id}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to delete inventory item."
+                    );
+                }
+
+                inventoryMessage.textContent =
+                    "Meal removed from branch inventory successfully.";
+
+                await loadBranchInventory();
+
+            } catch (error) {
+                console.error("Delete inventory error:", error);
+                inventoryMessage.textContent = error.message;
+            }
+        }
+
+        // OPEN ADD INVENTORY FORM
+        showAddInventoryBtn.addEventListener("click", () => {
+
+            inventoryMessage.textContent = "";
+
+            addInventoryForm.style.display = "block";
+
+            addInventoryForm.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+
+        // SAVE MEAL TO BRANCH INVENTORY
+        document.getElementById("saveInventoryBtn").addEventListener("click", async () => {
+
+            const inventoryMealSelect =
+                document.getElementById("inventoryMealSelect");
+
+            const stockQuantityInput =
+                document.getElementById("inventoryStockQuantity");
+
+            const lowStockThresholdInput =
+                document.getElementById("inventoryLowStockThreshold");
+
+            const branchId = inventoryBranchSelect.value;
+            const mealId = inventoryMealSelect.value;
+
+            const stockQuantity = Number(stockQuantityInput.value);
+            const lowStockThreshold = Number(lowStockThresholdInput.value);
+
+            inventoryMessage.textContent = "";
+
+            if (!branchId) {
+                inventoryMessage.textContent = "Please select a branch.";
+                return;
+            }
+
+            if (!mealId) {
+                inventoryMessage.textContent = "Please select a meal.";
+                return;
+            }
+
+            if (
+                stockQuantityInput.value.trim() === "" ||
+                lowStockThresholdInput.value.trim() === "" ||
+                !Number.isInteger(stockQuantity) ||
+                !Number.isInteger(lowStockThreshold) ||
+                stockQuantity < 0 ||
+                lowStockThreshold < 0
+            ) {
+                inventoryMessage.textContent =
+                    "Enter valid whole numbers of zero or greater.";
+                return;
+            }
+
+            const saveInventoryBtn =
+                document.getElementById("saveInventoryBtn");
+
+            saveInventoryBtn.disabled = true;
+            saveInventoryBtn.textContent = "Saving...";
+
+            try {
+                const response = await fetch("/api/admin/branch-inventory", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        branchId,
+                        mealId,
+                        stockQuantity,
+                        lowStockThreshold
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to save inventory."
+                    );
+                }
+
+                inventoryMessage.textContent =
+                    data.message || "Inventory saved successfully.";
+
+                addInventoryForm.style.display = "none";
+
+                inventoryMealSelect.value = "";
+                stockQuantityInput.value = "0";
+                lowStockThresholdInput.value = "5";
+
+            } catch (error) {
+                inventoryMessage.textContent = error.message;
+                console.error("Save inventory error:", error);
+
+            } finally {
+                saveInventoryBtn.disabled = false;
+                saveInventoryBtn.textContent = "Save Inventory";
+            }
+
+        });
+
+        // LOAD BRANCHES INTO INVENTORY DROPDOWN
+        async function loadInventoryBranches() {
+            try {
+                const response = await fetch("/api/admin/branches");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error("Unable to load inventory branches.");
+                }
+
+                inventoryBranchSelect.innerHTML =
+                    '<option value="">Select a Foodies branch</option>';
+
+                data.branches.forEach(branch => {
+                    const option = document.createElement("option");
+
+                    option.value = branch._id;
+                    option.textContent =
+                        `${branch.branchName} (${branch.city})`;
+
+                    inventoryBranchSelect.appendChild(option);
+                });
+
+                if (data.branches.length === 0) {
+                    inventoryBranchSelect.innerHTML =
+                        '<option value="">No branches available</option>';
+                }
+
+            } catch (error) {
+                inventoryMessage.textContent = error.message;
+            }
+        }
+
+
+        // LOAD MEALS INTO INVENTORY DROPDOWN
+        async function loadInventoryMeals() {
+            const inventoryMealSelect =
+                document.getElementById("inventoryMealSelect");
+
+            try {
+                const response = await fetch("/api/admin/meals");
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to load meals."
+                    );
+                }
+
+                inventoryMealSelect.innerHTML =
+                    '<option value="">Select a meal</option>';
+
+                data.meals.forEach(meal => {
+                    const option = document.createElement("option");
+
+                    option.value = meal._id;
+                    option.textContent = meal.name;
+
+                    inventoryMealSelect.appendChild(option);
+                });
+
+                if (data.meals.length === 0) {
+                    inventoryMealSelect.innerHTML =
+                        '<option value="">No meals available</option>';
+                }
+
+            } catch (error) {
+                console.error("Inventory meal loading error:", error);
+
+                inventoryMealSelect.innerHTML =
+                    '<option value="">Unable to load meals</option>';
+
+                inventoryMessage.textContent = error.message;
+            }
+        }
+
+        // ENABLE INVENTORY BUTTONS AFTER BRANCH SELECTION
+        inventoryBranchSelect.addEventListener("change", () => {
+            const branchSelected = Boolean(inventoryBranchSelect.value);
+
+            loadInventoryBtn.disabled = !branchSelected;
+            showAddInventoryBtn.disabled = !branchSelected;
+
+            branchInventoryList.textContent =
+                "Click View Branch Inventory to load stock.";
+
+            addInventoryForm.style.display = "none";
+        });
+
+        // ======================================
+        // FOODIES LOW STOCK ALERTS
+        // ======================================
+
+        const loadLowStockBtn =
+            document.getElementById("loadLowStockBtn");
+
+        const lowStockList =
+            document.getElementById("lowStockList");
+
+        const lowStockMessage =
+            document.getElementById("lowStockMessage");
+
+        // ======================================
+        // FOODIES EXPIRY DATE ALERTS
+        // ======================================
+
+        const loadExpiryAlertsBtn =
+            document.getElementById("loadExpiryAlertsBtn");
+
+        const expiryAlertList =
+            document.getElementById("expiryAlertList");
+
+        const expiryAlertMessage =
+            document.getElementById("expiryAlertMessage");
+
+        // LOAD LOW STOCK ALERTS
+        async function loadLowStockAlerts() {
+
+            lowStockList.textContent = "Loading low stock alerts...";
+            lowStockMessage.textContent = "";
+
+            try {
+                const response = await fetch("/api/admin/low-stock-alerts");
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to load low stock alerts."
+                    );
+                }
+
+                lowStockList.innerHTML = "";
+
+                const heading = document.createElement("h3");
+
+                heading.textContent =
+                    `Total Stock Alerts: ${data.totalAlerts}`;
+
+                lowStockList.appendChild(heading);
+
+                if (data.alerts.length === 0) {
+
+                    const message = document.createElement("p");
+
+                    message.textContent =
+                        "Great! All Foodies branches have sufficient stock.";
+
+                    lowStockList.appendChild(message);
+                    return;
+                }
+
+                const table = document.createElement("table");
+
+                table.style.width = "100%";
+                table.style.borderCollapse = "collapse";
+
+                const headers = [
+                    "Branch",
+                    "City",
+                    "Meal",
+                    "Category",
+                    "Stock Quantity",
+                    "Warning Level",
+                    "Status"
+                ];
+
+                const thead = document.createElement("thead");
+                const headerRow = document.createElement("tr");
+
+                headers.forEach(header => {
+
+                    const th = document.createElement("th");
+
+                    th.textContent = header;
+                    th.style.padding = "12px";
+                    th.style.borderBottom = "1px solid #ddd";
+                    th.style.textAlign = "left";
+
+                    headerRow.appendChild(th);
+
+                });
+
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+
+                const tbody = document.createElement("tbody");
+
+                data.alerts.forEach(item => {
+
+                    const row = document.createElement("tr");
+
+                    const status = item.stockQuantity === 0
+                        ? "Out of Stock"
+                        : !item.isAvailable
+                            ? "Unavailable"
+                            : "Low Stock";
+
+                    const values = [
+                        item.branchId?.branchName || "Branch not found",
+                        item.branchId?.city || "N/A",
+                        item.mealId?.name || "Meal not found",
+                        item.mealId?.category || "N/A",
+                        item.stockQuantity,
+                        item.lowStockThreshold,
+                        status
+                    ];
+
+                    values.forEach(value => {
+
+                        const cell = document.createElement("td");
+
+                        cell.textContent = value;
+                        cell.style.padding = "12px";
+                        cell.style.borderBottom = "1px solid #eee";
+
+                        row.appendChild(cell);
+
+                    });
+
+                    tbody.appendChild(row);
+
+                });
+
+                table.appendChild(tbody);
+                lowStockList.appendChild(table);
+
+            } catch (error) {
+
+                console.error("Low stock alerts error:", error);
+
+                lowStockList.textContent = error.message;
+
+            }
+        }
+
+
+        // LOAD FOODIES STOCK REPORTS
+        async function loadStockReports() {
+            stockReportsList.textContent = "Generating stock reports...";
+            stockReportMessage.textContent = "";
+
+            try {
+                const response = await fetch("/api/admin/stock-reports", {
+                    credentials: "same-origin"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || data.error || "Unable to generate stock reports.");
+                }
+
+                const summary = data.summary;
+
+                let html = `
+            <h3>Stock Summary</h3>
+
+            <table>
+                <tr><th>Report</th><th>Total</th></tr>
+                <tr><td>Total Stock Quantity</td><td>${summary.totalStockQuantity}</td></tr>
+                <tr><td>Inventory Records</td><td>${summary.totalInventoryRecords}</td></tr>
+                <tr><td>Total Restocks</td><td>${summary.totalRestocks}</td></tr>
+                <tr><td>Total Transfers</td><td>${summary.totalTransfers}</td></tr>
+                <tr><td>Total Adjustments</td><td>${summary.totalAdjustments}</td></tr>
+                <tr><td>Expired Batches</td><td>${summary.expiredBatchCount}</td></tr>
+                <tr><td>Expired Stock Quantity</td><td>${summary.expiredStockQuantity}</td></tr>
+                <tr><td>Expiring Soon Batches</td><td>${summary.expiringSoonBatchCount}</td></tr>
+                <tr><td>Expiring Soon Stock Quantity</td><td>${summary.expiringSoonStockQuantity}</td></tr>
+            </table>
+
+            <h3 style="margin-top: 25px;">Stock Reports by Branch</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Branch</th>
+                        <th>City</th>
+                        <th>Total Stock</th>
+                        <th>Meals</th>
+                        <th>Low Stock</th>
+                        <th>Out of Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+                if (data.branchReports.length === 0) {
+                    html += `<tr><td colspan="6">No branch inventory records found.</td></tr>`;
+                } else {
+                    data.branchReports.forEach(branch => {
+                        html += `
+                    <tr>
+                        <td>${branch.branchName}</td>
+                        <td>${branch.city}</td>
+                        <td>${branch.totalStock}</td>
+                        <td>${branch.mealCount}</td>
+                        <td>${branch.lowStockCount}</td>
+                        <td>${branch.outOfStockCount}</td>
+                    </tr>
+                `;
+                    });
+                }
+
+                html += `
+                </tbody>
+            </table>
+        `;
+
+                stockReportsList.innerHTML = html;
+
+            } catch (error) {
+                stockReportsList.textContent = "";
+                stockReportMessage.textContent = error.message;
+                console.error("Stock reports error:", error);
+            }
+        }
+
+        // LOAD EXPIRY DATE ALERTS
+        async function loadExpiryAlerts() {
+
+            expiryAlertList.textContent = "Loading expiry alerts...";
+            expiryAlertMessage.textContent = "";
+
+            try {
+                const response = await fetch("/api/admin/expiry-alerts");
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load expiry alerts.");
+                }
+
+                expiryAlertList.innerHTML = "";
+
+                const heading = document.createElement("h3");
+                heading.textContent =
+                    `Total Alerts: ${data.totalAlerts} | Expired: ${data.expiredCount} | Expiring Soon: ${data.expiringSoonCount}`;
+
+                expiryAlertList.appendChild(heading);
+
+                if (data.alerts.length === 0) {
+                    const message = document.createElement("p");
+                    message.textContent = "Great! No expired or soon-to-expire stock found.";
+                    expiryAlertList.appendChild(message);
+                    return;
+                }
+
+                const table = document.createElement("table");
+                table.style.width = "100%";
+                table.style.borderCollapse = "collapse";
+
+                const headers = [
+                    "Branch",
+                    "City",
+                    "Meal",
+                    "Category",
+                    "Remaining Quantity",
+                    "Expiry Date",
+                    "Status"
+                ];
+
+                const thead = document.createElement("thead");
+                const headerRow = document.createElement("tr");
+
+                headers.forEach(header => {
+                    const th = document.createElement("th");
+                    th.textContent = header;
+                    th.style.padding = "12px";
+                    th.style.borderBottom = "1px solid #ddd";
+                    th.style.textAlign = "left";
+                    headerRow.appendChild(th);
+                });
+
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+
+                const tbody = document.createElement("tbody");
+
+                data.alerts.forEach(batch => {
+                    const row = document.createElement("tr");
+
+                    const expiryDate = new Date(batch.expiryDate);
+                    const status = expiryDate < new Date()
+                        ? "Expired"
+                        : "Expiring Soon";
+
+                    const values = [
+                        batch.branchId?.branchName || "Branch not found",
+                        batch.branchId?.city || "N/A",
+                        batch.mealId?.name || "Meal not found",
+                        batch.mealId?.category || "N/A",
+                        batch.remainingQuantity,
+                        expiryDate.toLocaleDateString(),
+                        status
+                    ];
+
+                    values.forEach(value => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        cell.style.padding = "12px";
+                        cell.style.borderBottom = "1px solid #eee";
+                        row.appendChild(cell);
+                    });
+
+                    tbody.appendChild(row);
+                });
+
+                table.appendChild(tbody);
+                expiryAlertList.appendChild(table);
+
+            } catch (error) {
+                console.error("Expiry alerts error:", error);
+                expiryAlertList.textContent = error.message;
+            }
+        }
+
+        // VIEW EXPIRY ALERTS BUTTON
+        loadExpiryAlertsBtn.addEventListener("click", () => {
+            loadExpiryAlerts();
+        });
+
+        // STOCK REPORTS ELEMENTS
+        const loadStockReportsBtn = document.getElementById("loadStockReportsBtn");
+        const stockReportsList = document.getElementById("stockReportsList");
+        const stockReportMessage = document.getElementById("stockReportMessage");
+
+        // VIEW LOW STOCK ALERTS BUTTON
+        loadLowStockBtn.addEventListener("click", () => {
+            loadLowStockAlerts();
+        });
+
+        // VIEW FOODIES STOCK REPORTS BUTTON
+        loadStockReportsBtn.addEventListener("click", () => {
+            loadStockReports();
+        });
+
+        // AUTOMATIC LOW STOCK ALERT REFRESH
+        // Load alerts when the dashboard opens
+        loadLowStockAlerts();
+
+        // Refresh alerts every 30 seconds
+        setInterval(() => {
+            loadLowStockAlerts();
+        }, 30000);
+
+        // LOAD INVENTORY BRANCHES WHEN DASHBOARD OPENS
+        loadInventoryBranches();
+
+        loadInventoryMeals();
+
+        // LOAD BRANCHES WHEN DASHBOARD OPENS
+        loadFoodiesBranches();
+
+        // ======================================
+        // FOODIES RESTOCK MANAGEMENT
+        // ======================================
+
+        // RESTOCK FORM ELEMENTS
+        const restockBranchSelect = document.getElementById("restockBranchSelect");
+        const restockMealSelect = document.getElementById("restockMealSelect");
+        const restockQuantity = document.getElementById("restockQuantity");
+        const restockSupplier = document.getElementById("restockSupplier");
+        const restockDeliveryDate = document.getElementById("restockDeliveryDate");
+        const restockExpiryDate = document.getElementById("restockExpiryDate");
+        const restockNotes = document.getElementById("restockNotes");
+        const saveRestockBtn = document.getElementById("saveRestockBtn");
+        const restockMessage = document.getElementById("restockMessage");
+
+        // LOAD FOODIES BRANCHES INTO RESTOCK DROPDOWN
+        async function loadRestockBranches() {
+            try {
+                const response = await fetch("/api/admin/branches");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load branches.");
+                }
+
+                restockBranchSelect.innerHTML =
+                    '<option value="">Select a Foodies branch</option>';
+
+                data.branches.forEach(branch => {
+                    const option = document.createElement("option");
+                    option.value = branch._id;
+                    option.textContent = `${branch.branchName} - ${branch.city}`;
+                    restockBranchSelect.appendChild(option);
+                });
+
+            } catch (error) {
+                console.error("Error loading restock branches:", error);
+                restockBranchSelect.innerHTML =
+                    '<option value="">Unable to load branches</option>';
+            }
+        }
+
+        // LOAD MEALS AVAILABLE IN THE SELECTED BRANCH
+        async function loadRestockMeals(branchId) {
+            try {
+                restockMealSelect.disabled = true;
+                restockMealSelect.innerHTML =
+                    '<option value="">Loading branch meals...</option>';
+
+                const response = await fetch(
+                    `/api/admin/branch-inventory/${branchId}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load branch meals.");
+                }
+
+                restockMealSelect.innerHTML =
+                    '<option value="">Select a meal</option>';
+
+                if (!data.inventory || data.inventory.length === 0) {
+                    restockMealSelect.innerHTML =
+                        '<option value="">No meals in this branch inventory</option>';
+                    return;
+                }
+
+                data.inventory.forEach(item => {
+                    const option = document.createElement("option");
+                    option.value = item.mealId._id;
+                    option.textContent = item.mealId.name;
+                    restockMealSelect.appendChild(option);
+                });
+
+                restockMealSelect.disabled = false;
+
+            } catch (error) {
+                console.error("Error loading restock meals:", error);
+
+                restockMealSelect.innerHTML =
+                    '<option value="">Unable to load meals</option>';
+
+                restockMessage.textContent = error.message;
+            }
+        }
+
+        // LOAD MEALS WHEN A BRANCH IS SELECTED
+        restockBranchSelect.addEventListener("change", () => {
+            const branchId = restockBranchSelect.value;
+
+            restockMessage.textContent = "";
+
+            if (!branchId) {
+                restockMealSelect.disabled = true;
+                restockMealSelect.innerHTML =
+                    '<option value="">Select a branch first</option>';
+                return;
+            }
+
+            loadRestockMeals(branchId);
+        });
+
+        // RECORD STOCK DELIVERY
+        saveRestockBtn.addEventListener("click", async () => {
+            const branchId = restockBranchSelect.value;
+            const mealId = restockMealSelect.value;
+            const quantityReceived = restockQuantity.value;
+            const supplier = restockSupplier.value.trim();
+            const deliveryDate = restockDeliveryDate.value;
+            const expiryDate = restockExpiryDate.value;
+            const notes = restockNotes.value.trim();
+
+            restockMessage.textContent = "";
+
+            if (!branchId || !mealId || !quantityReceived || !supplier) {
+                restockMessage.textContent =
+                    "Please select a branch, select a meal, enter the quantity and supplier name.";
+                return;
+            }
+
+            if (!expiryDate) {
+                restockMessage.textContent = "Please enter the stock expiry date.";
+                return;
+            }
+
+            if (!expiryDate) {
+                restockMessage.textContent = "Pnoteslease enter the stock expiry date.";
+                return;
+            }
+
+            if (!Number.isInteger(Number(quantityReceived)) ||
+                Number(quantityReceived) <= 0) {
+                restockMessage.textContent =
+                    "Enter a whole number greater than zero for the quantity.";
+                return;
+            }
+
+            try {
+                saveRestockBtn.disabled = true;
+                saveRestockBtn.textContent = "Recording Delivery...";
+
+                const response = await fetch("/api/admin/restocks", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        branchId,
+                        mealId,
+                        quantityReceived,
+                        supplier,
+                        deliveryDate,
+                        expiryDate,
+                        notes
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to record stock delivery.");
+                }
+
+                restockMessage.textContent =
+                    `${data.message} Previous stock: ${data.stockBefore}. New stock: ${data.stockAfter}.`;
+
+                restockQuantity.value = "";
+                restockSupplier.value = "";
+                restockDeliveryDate.value = "";
+                restockExpiryDate.value = "";
+                restockNotes.value = "";
+
+
+                // Refresh low stock alerts
+                loadLowStockAlerts();
+
+                // Refresh branch inventory if the same branch is selected there
+                if (
+                    typeof inventoryBranchSelect !== "undefined" &&
+                    inventoryBranchSelect.value === branchId
+                ) {
+                    loadBranchInventory();
+                }
+
+            } catch (error) {
+                console.error("Error recording restock:", error);
+                restockMessage.textContent = error.message;
+
+            } finally {
+                saveRestockBtn.disabled = false;
+                saveRestockBtn.textContent = "Record Stock Delivery";
+            }
+        });
+
+        // LOAD RESTOCK BRANCHES WHEN DASHBOARD OPENS
+        loadRestockBranches();
+
+
+        // ======================================
+        // FOODIES RESTOCK HISTORY
+        // ======================================
+
+        const loadRestockHistoryBtn = document.getElementById("loadRestockHistoryBtn");
+        const restockHistoryList = document.getElementById("restockHistoryList");
+        const restockHistoryMessage = document.getElementById("restockHistoryMessage");
+
+        // LOAD RESTOCK DELIVERY HISTORY
+        async function loadRestockHistory() {
+            try {
+                restockHistoryMessage.textContent = "Loading restock history...";
+
+                const response = await fetch("/api/admin/restocks");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load restock history.");
+                }
+
+                restockHistoryMessage.textContent =
+                    `Total Recorded Deliveries: ${data.totalRestocks}`;
+
+                if (!data.restocks || data.restocks.length === 0) {
+                    restockHistoryList.innerHTML =
+                        "<p>No stock deliveries have been recorded yet.</p>";
+                    return;
+                }
+
+                const escapeRestockHTML = (value) => {
+                    return String(value ?? "").replace(/[&<>"']/g, character => ({
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    })[character]);
+                };
+
+                let tableHTML = `
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Branch</th>
+                            <th>City</th>
+                            <th>Meal</th>
+                            <th>Category</th>
+                            <th>Supplier</th>
+                            <th>Quantity Received</th>
+                            <th>Previous Stock</th>
+                            <th>New Stock</th>
+                            <th>Delivery Date</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+
+                data.restocks.forEach(restock => {
+                    const branchName = restock.branchId?.branchName || "Unknown";
+                    const city = restock.branchId?.city || "Unknown";
+                    const mealName = restock.mealId?.name || "Unknown";
+                    const category = restock.mealId?.category || "Unknown";
+
+                    const deliveryDate = restock.deliveryDate
+                        ? new Date(restock.deliveryDate).toLocaleDateString()
+                        : "N/A";
+
+                    tableHTML += `
+                <tr>
+                    <td>${escapeRestockHTML(branchName)}</td>
+                    <td>${escapeRestockHTML(city)}</td>
+                    <td>${escapeRestockHTML(mealName)}</td>
+                    <td>${escapeRestockHTML(category)}</td>
+                    <td>${escapeRestockHTML(restock.supplier)}</td>
+                    <td>${escapeRestockHTML(restock.quantityReceived)}</td>
+                    <td>${escapeRestockHTML(restock.stockBefore)}</td>
+                    <td>${escapeRestockHTML(restock.stockAfter)}</td>
+                    <td>${escapeRestockHTML(deliveryDate)}</td>
+                    <td>${escapeRestockHTML(restock.notes || "—")}</td>
+                </tr>
+            `;
+                });
+
+                tableHTML += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+                restockHistoryList.innerHTML = tableHTML;
+
+            } catch (error) {
+                console.error("Error loading restock history:", error);
+                restockHistoryMessage.textContent = error.message;
+            }
+        }
+
+        // VIEW RESTOCK HISTORY BUTTON
+        loadRestockHistoryBtn.addEventListener("click", () => {
+            loadRestockHistory();
+        });
+
+        // ======================================
+        // FOODIES STOCK TRANSFER MANAGEMENT
+        // ======================================
+
+        const transferFromBranch = document.getElementById("transferFromBranch");
+        const transferToBranch = document.getElementById("transferToBranch");
+        const transferMeal = document.getElementById("transferMeal");
+        const transferQuantity = document.getElementById("transferQuantity");
+        const transferNotes = document.getElementById("transferNotes");
+        const saveStockTransferBtn = document.getElementById("saveStockTransferBtn");
+        const stockTransferMessage = document.getElementById("stockTransferMessage");
+
+        // LOAD FOODIES BRANCHES
+        async function loadTransferBranches() {
+            try {
+                const response = await fetch("/api/admin/branches");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load branches.");
+                }
+
+                const branches = data.branches || [];
+
+                transferFromBranch.innerHTML =
+                    '<option value="">Select sending branch</option>';
+
+                transferToBranch.innerHTML =
+                    '<option value="">Select receiving branch</option>';
+
+                branches.forEach(branch => {
+                    const optionFrom = document.createElement("option");
+                    optionFrom.value = branch._id;
+                    optionFrom.textContent = branch.branchName;
+
+                    const optionTo = document.createElement("option");
+                    optionTo.value = branch._id;
+                    optionTo.textContent = branch.branchName;
+
+                    transferFromBranch.appendChild(optionFrom);
+                    transferToBranch.appendChild(optionTo);
+                });
+
+            } catch (error) {
+                console.error("Error loading transfer branches:", error);
+                stockTransferMessage.textContent = error.message;
+            }
+        }
+
+        // LOAD MEALS FROM SENDING BRANCH
+        async function loadTransferMeals(branchId) {
+            try {
+                transferMeal.disabled = true;
+                transferMeal.innerHTML = '<option value="">Loading meals...</option>';
+
+                const response = await fetch(`/api/admin/branch-inventory/${branchId}`);
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load branch meals.");
+                }
+
+                const inventory = data.inventory || [];
+
+                transferMeal.innerHTML = '<option value="">Select meal</option>';
+
+                inventory.forEach(item => {
+                    if (item.mealId && item.stockQuantity > 0) {
+                        const option = document.createElement("option");
+                        option.value = item.mealId._id;
+                        option.textContent =
+                            `${item.mealId.name} (Available stock: ${item.stockQuantity})`;
+
+                        transferMeal.appendChild(option);
+                    }
+                });
+
+                transferMeal.disabled = false;
+
+                if (transferMeal.options.length === 1) {
+                    transferMeal.innerHTML =
+                        '<option value="">No meals with available stock</option>';
+                    transferMeal.disabled = true;
+                }
+
+            } catch (error) {
+                console.error("Error loading transfer meals:", error);
+                transferMeal.innerHTML = '<option value="">Unable to load meals</option>';
+                stockTransferMessage.textContent = error.message;
+            }
+        }
+
+        // SENDING BRANCH CHANGE
+        transferFromBranch.addEventListener("change", () => {
+            const branchId = transferFromBranch.value;
+
+            transferMeal.innerHTML = '<option value="">Select sending branch first</option>';
+            transferMeal.disabled = true;
+
+            if (branchId) {
+                loadTransferMeals(branchId);
+            }
+        });
+
+        // PREVENT SAME SENDING AND RECEIVING BRANCH
+        transferToBranch.addEventListener("change", () => {
+            if (
+                transferFromBranch.value &&
+                transferFromBranch.value === transferToBranch.value
+            ) {
+                stockTransferMessage.textContent =
+                    "Sending and receiving branches must be different.";
+
+                transferToBranch.value = "";
+            } else {
+                stockTransferMessage.textContent = "";
+            }
+        });
+
+        // SAVE STOCK TRANSFER
+        saveStockTransferBtn.addEventListener("click", async () => {
+            try {
+                const fromBranchId = transferFromBranch.value;
+                const toBranchId = transferToBranch.value;
+                const mealId = transferMeal.value;
+                const quantityTransferred = Number(transferQuantity.value);
+                const notes = transferNotes.value.trim();
+
+                if (!fromBranchId || !toBranchId || !mealId) {
+                    throw new Error("Please select both branches and a meal.");
+                }
+
+                if (fromBranchId === toBranchId) {
+                    throw new Error("Sending and receiving branches must be different.");
+                }
+
+                if (!Number.isInteger(quantityTransferred) || quantityTransferred <= 0) {
+                    throw new Error("Enter a valid whole-number transfer quantity.");
+                }
+
+                saveStockTransferBtn.disabled = true;
+                stockTransferMessage.textContent = "Processing stock transfer...";
+
+                const response = await fetch("/api/admin/stock-transfers", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        fromBranchId,
+                        toBranchId,
+                        mealId,
+                        quantityTransferred,
+                        notes
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to transfer stock.");
+                }
+
+                stockTransferMessage.textContent =
+                    `${data.message} Sending branch: ${data.sourceBefore} → ${data.sourceAfter}. Receiving branch: ${data.destinationBefore} → ${data.destinationAfter}.`;
+
+                transferQuantity.value = "";
+                transferNotes.value = "";
+
+                await loadTransferMeals(fromBranchId);
+
+                if (typeof loadBranchInventory === "function" &&
+                    inventoryBranchSelect.value === fromBranchId) {
+                    await loadBranchInventory();
+                }
+
+                if (typeof loadLowStockAlerts === "function") {
+                    await loadLowStockAlerts();
+                }
+
+            } catch (error) {
+                console.error("Stock transfer error:", error);
+                stockTransferMessage.textContent = error.message;
+
+            } finally {
+                saveStockTransferBtn.disabled = false;
+            }
+        });
+
+        // LOAD BRANCHES WHEN DASHBOARD OPENS
+        loadTransferBranches();
+
+
+        const loadStockTransferHistoryBtn = document.getElementById("loadStockTransferHistoryBtn");
+        const stockTransferHistoryMessage = document.getElementById("stockTransferHistoryMessage");
+        const stockTransferHistoryList = document.getElementById("stockTransferHistoryList");
+
+        // LOAD STOCK TRANSFER HISTORY
+        async function loadStockTransferHistory() {
+            try {
+                stockTransferHistoryMessage.textContent = "Loading stock transfer history...";
+
+                const response = await fetch("/api/admin/stock-transfers");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load stock transfer history.");
+                }
+
+                if (data.transfers.length === 0) {
+                    stockTransferHistoryList.innerHTML = "<p>No stock transfers recorded yet.</p>";
+                    stockTransferHistoryMessage.textContent = "";
+                    return;
+                }
+
+                stockTransferHistoryList.innerHTML = `
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Sending Branch</th>
+                            <th>Receiving Branch</th>
+                            <th>Meal</th>
+                            <th>Quantity</th>
+                            <th>Stock Before</th>
+                            <th>Stock After</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${data.transfers.map(transfer => `
+                            <tr>
+                                <td>${new Date(transfer.createdAt).toLocaleString()}</td>
+                                <td>${transfer.fromBranchId?.branchName || "Unknown"}</td>
+                                <td>${transfer.toBranchId?.branchName || "Unknown"}</td>
+                                <td>${transfer.mealId?.name || "Unknown"}</td>
+                                <td>${transfer.quantityTransferred}</td>
+                                <td>${transfer.stockBeforeTransfer}</td>
+                                <td>${transfer.stockAfterTransfer}</td>
+                                <td>${transfer.status}</td>
+                                <td>${transfer.notes || "-"}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+                stockTransferHistoryMessage.textContent =
+                    `Successfully loaded ${data.totalTransfers} stock transfer record(s).`;
+
+            } catch (error) {
+                console.error("Stock transfer history error:", error);
+                stockTransferHistoryMessage.textContent = error.message;
+
+            }
+        }
+
+        // LOAD HISTORY BUTTON
+        loadStockTransferHistoryBtn.addEventListener("click", () => {
+            loadStockTransferHistory();
+        });
+
+
+        // ======================================
+        // STOCK ADJUSTMENT MANAGEMENT
+        // ======================================
+
+        const adjustmentBranch = document.getElementById("adjustmentBranch");
+        const adjustmentMeal = document.getElementById("adjustmentMeal");
+        const adjustmentType = document.getElementById("adjustmentType");
+        const adjustmentQuantity = document.getElementById("adjustmentQuantity");
+        const adjustmentReason = document.getElementById("adjustmentReason");
+
+        const stockAdjustmentMessage = document.getElementById("stockAdjustmentMessage");
+        const saveStockAdjustmentBtn = document.getElementById("saveStockAdjustmentBtn");
+        const loadStockAdjustmentHistoryBtn = document.getElementById("loadStockAdjustmentHistoryBtn");
+        const stockAdjustmentHistoryList = document.getElementById("stockAdjustmentHistoryList");
+
+        // LOAD BRANCHES
+        async function loadAdjustmentBranches() {
+            try {
+                const response = await fetch("/api/admin/branches");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load branches.");
+                }
+
+                adjustmentBranch.innerHTML = '<option value="">Select Branch</option>';
+
+                data.branches.forEach(branch => {
+                    adjustmentBranch.innerHTML += `
+                <option value="${branch._id}">
+                    ${branch.branchName} - ${branch.city}
+                </option>
+            `;
+                });
+
+            } catch (error) {
+                console.error("Adjustment branches error:", error);
+                stockAdjustmentMessage.textContent = error.message;
+            }
+        }
+
+        // LOAD MEALS AVAILABLE IN SELECTED BRANCH
+        async function loadAdjustmentMeals() {
+            try {
+                const branchId = adjustmentBranch.value;
+
+                adjustmentMeal.innerHTML = '<option value="">Loading meals...</option>';
+
+                if (!branchId) {
+                    adjustmentMeal.innerHTML = '<option value="">Select Branch First</option>';
+                    return;
+                }
+
+                const response = await fetch(`/api/admin/branch-inventory/${branchId}`);
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load branch meals.");
+                }
+
+                adjustmentMeal.innerHTML = '<option value="">Select Meal</option>';
+
+                data.inventory.forEach(item => {
+                    if (item.mealId) {
+                        adjustmentMeal.innerHTML += `
+                    <option value="${item.mealId._id}">
+                        ${item.mealId.name} (Current stock: ${item.stockQuantity})
+                    </option>
+                `;
+                    }
+                });
+
+            } catch (error) {
+                console.error("Adjustment meals error:", error);
+                adjustmentMeal.innerHTML = '<option value="">Unable to load meals</option>';
+                stockAdjustmentMessage.textContent = error.message;
+            }
+        }
+
+        adjustmentBranch.addEventListener("change", loadAdjustmentMeals);
+
+        // LOAD ADJUSTMENT HISTORY
+        async function loadStockAdjustmentHistory() {
+            try {
+                stockAdjustmentHistoryList.textContent = "Loading adjustment history...";
+
+                const response = await fetch("/api/admin/stock-adjustments");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load adjustment history.");
+                }
+
+                if (data.adjustments.length === 0) {
+                    stockAdjustmentHistoryList.innerHTML = "<p>No stock adjustments recorded yet.</p>";
+                    return;
+                }
+
+                stockAdjustmentHistoryList.innerHTML = `
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Branch</th>
+                            <th>Meal</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Stock Before</th>
+                            <th>Stock After</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${data.adjustments.map(item => `
+                            <tr>
+                                <td>${new Date(item.createdAt).toLocaleString()}</td>
+                                <td>${item.branchId?.branchName || "Unknown"}</td>
+                                <td>${item.mealId?.name || "Unknown"}</td>
+                                <td>${item.adjustmentType}</td>
+                                <td>${item.quantityAdjusted}</td>
+                                <td>${item.stockBefore}</td>
+                                <td>${item.stockAfter}</td>
+                                <td>${item.reason}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+            } catch (error) {
+                console.error("Adjustment history error:", error);
+                stockAdjustmentHistoryList.textContent = error.message;
+            }
+        }
+
+        // SAVE STOCK ADJUSTMENT
+        saveStockAdjustmentBtn.addEventListener("click", async () => {
+            try {
+                const branchId = adjustmentBranch.value;
+                const mealId = adjustmentMeal.value;
+                const adjustmentTypeValue = adjustmentType.value;
+                const quantityAdjusted = Number(adjustmentQuantity.value);
+                const reason = adjustmentReason.value.trim();
+
+                if (!branchId || !mealId || !adjustmentTypeValue) {
+                    throw new Error("Please select a branch, meal and adjustment type.");
+                }
+
+                if (!Number.isInteger(quantityAdjusted) || quantityAdjusted <= 0) {
+                    throw new Error("Enter a valid whole-number quantity.");
+                }
+
+                if (!reason) {
+                    throw new Error("Please provide a reason for the adjustment.");
+                }
+
+                saveStockAdjustmentBtn.disabled = true;
+                stockAdjustmentMessage.textContent = "Processing stock adjustment...";
+
+                const response = await fetch("/api/admin/stock-adjustments", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        branchId,
+                        mealId,
+                        adjustmentType: adjustmentTypeValue,
+                        quantityAdjusted,
+                        reason
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to complete stock adjustment.");
+                }
+
+                stockAdjustmentMessage.textContent =
+                    `${data.message} Previous stock: ${data.stockBefore}. New stock: ${data.stockAfter}.`;
+
+                adjustmentQuantity.value = "";
+                adjustmentReason.value = "";
+
+                await loadAdjustmentMeals();
+                await loadStockAdjustmentHistory();
+
+                if (typeof loadLowStockAlerts === "function") {
+                    await loadLowStockAlerts();
+                }
+
+                if (typeof loadBranchInventory === "function" &&
+                    inventoryBranchSelect.value === branchId) {
+                    await loadBranchInventory();
+                }
+
+            } catch (error) {
+                console.error("Stock adjustment error:", error);
+                stockAdjustmentMessage.textContent = error.message;
+
+            } finally {
+                saveStockAdjustmentBtn.disabled = false;
+            }
+        });
+
+        // VIEW ADJUSTMENT HISTORY BUTTON
+        loadStockAdjustmentHistoryBtn.addEventListener("click", () => {
+            loadStockAdjustmentHistory();
+        });
+
+        // LOAD BRANCHES WHEN DASHBOARD OPENS
+        loadAdjustmentBranches();
+
+        // ======================================
+        // FOODIES STOCK MOVEMENT HISTORY
+        // ======================================
+
+        const loadStockMovementsBtn = document.getElementById("loadStockMovementsBtn");
+        const stockMovementMessage = document.getElementById("stockMovementMessage");
+        const stockMovementList = document.getElementById("stockMovementList");
+
+        // LOAD ALL STOCK MOVEMENTS
+        async function loadStockMovements() {
+            try {
+                stockMovementMessage.textContent = "Loading stock movement history...";
+
+                const response = await fetch("/api/admin/stock-movements");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load stock movements.");
+                }
+
+                if (data.movements.length === 0) {
+                    stockMovementList.innerHTML = "<p>No stock movements recorded yet.</p>";
+                    stockMovementMessage.textContent = "";
+                    return;
+                }
+
+                stockMovementList.innerHTML = `
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Movement Type</th>
+                            <th>Branch</th>
+                            <th>Destination</th>
+                            <th>Meal</th>
+                            <th>Quantity</th>
+                            <th>Stock Before</th>
+                            <th>Stock After</th>
+                            <th>Reason / Supplier</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${data.movements.map(item => `
+                            <tr>
+                                <td>${new Date(item.date).toLocaleString()}</td>
+                                <td>${item.type}</td>
+                                <td>${item.branch?.branchName || item.fromBranch?.branchName || "Unknown"}</td>
+                                <td>${item.toBranch?.branchName || "-"}</td>
+                                <td>${item.meal?.name || "Unknown"}</td>
+                                <td>${item.quantity}</td>
+                                <td>${item.stockBefore}</td>
+                                <td>${item.stockAfter}</td>
+                                <td>${item.reason || item.supplier || "-"}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+                stockMovementMessage.textContent =
+                    `Successfully loaded ${data.totalMovements} stock movement record(s).`;
+
+            } catch (error) {
+                console.error("Stock movement history error:", error);
+                stockMovementMessage.textContent = error.message;
+            }
+        }
+
+        // LOAD HISTORY BUTTON
+        loadStockMovementsBtn.addEventListener("click", () => {
+            loadStockMovements();
+        });
 
     </script>
 
