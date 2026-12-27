@@ -79,9 +79,17 @@ const profilePictureDirectory = path.join(
     "profile-pictures"
 );
 
+if (!fs.existsSync(profilePictureDirectory)) {
+    fs.mkdirSync(profilePictureDirectory, { recursive: true });
+}
+
+
 const profilePictureStorage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, profilePictureDirectory);
+        fs.mkdir(profilePictureDirectory, { recursive: true }, (err) => {
+            if (err) return cb(err);
+            cb(null, profilePictureDirectory);
+        });
     },
 
     filename: (req, file, cb) => {
