@@ -1,5 +1,10 @@
 require("dotenv").config();
 
+require("dotenv").config();
+
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const express = require("express");
 const multer = require("multer");
 const mongoose = require("mongoose");
@@ -14,6 +19,7 @@ const nodemailer = require("nodemailer");
 const crypto = require("crypto");
 
 const app = express();
+app.set("trust proxy", 1);
 const emailTransporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
     port: 465,
